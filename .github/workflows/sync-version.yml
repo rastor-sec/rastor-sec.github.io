@@ -6,6 +6,12 @@ name: Sync engine version
 # not triggered by pushes to avoid commit loops.
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - index.html
+      - tools/sync_version.py
+      - .github/workflows/sync-version.yml
   schedule:
     - cron: "17 6 * * *"
   workflow_dispatch:
@@ -26,13 +32,10 @@ jobs:
 
       - name: Resolve latest engine release
         id: release
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           tag=$(curl -fsSL --retry 3 \
             -H "Accept: application/vnd.github+json" \
-            -H "Authorization: Bearer $GITHUB_TOKEN" \
             https://api.github.com/repos/rastor-sec/engine/releases/latest \
             | python3 -c 'import json,sys; print(json.load(sys.stdin)["tag_name"])')
           python3 - "$tag" <<'PY'
