@@ -173,8 +173,8 @@
               </div>
               <div class="row"><span class="mono">lodash · template</span><span class="ok">reachable · 100</span></div>
               <div class="row"><span class="mono">lodash · toNumber</span><span class="bad">not called · 45</span></div>
-              <div class="row"><span class="mono">axios · module</span><span class="ok">reachable · 100</span></div>
-              <div class="row"><span class="mono">express · module-wide</span><span class="ok">reachable · 69</span></div>
+              <div class="row"><span class="mono">axios · module</span><span class="ok">reachable · 96</span></div>
+              <div class="row"><span class="mono">express · module-wide</span><span class="ok">reachable · module</span></div>
             </div>
             <h3>Evidence, not guesses</h3>
             <p>A prompt, a report or a dashboard cannot tell whether the affected function runs. Rastor checks the call path for Go with govulncheck and correlates symbols for curated JS/TS advisories; when it cannot, the finding stays at import level.</p>
@@ -285,6 +285,7 @@ rastor scan --path . <wbr><span class="nowrap">--format json</span> <wbr><span c
         <p class="fine install-links">
           <a href="https://github.com/rastor-sec/engine#readme">README</a> ·
           <a href="https://github.com/rastor-sec/engine/blob/main/docs/CI.md">CI integration</a> ·
+          <a href="https://github.com/rastor-sec/engine/blob/main/docs/BENCHMARK.md">Benchmark</a> ·
           <a href="https://github.com/rastor-sec/engine/blob/main/CHANGELOG.md">Changelog</a>
         </p>
       </div>
@@ -311,6 +312,10 @@ rastor scan --path . <wbr><span class="nowrap">--format json</span> <wbr><span c
           <details>
             <summary>How is this different from a normal SCA scanner?</summary>
             <p>It asks whether the vulnerable code is reachable before it asks how severe it is. For Go that can be symbol-level; for JS/TS it is symbol-level for curated advisories and import-level otherwise.</p>
+          </details>
+          <details>
+            <summary>Can I reproduce the reachability results?</summary>
+            <p>Yes. A 12-case conformance corpus runs offline in CI and is documented in the <a href="https://github.com/rastor-sec/engine/blob/main/docs/BENCHMARK.md">benchmark</a>. It is a regression corpus, not a global accuracy claim.</p>
           </details>
           <details>
             <summary>What is the license?</summary>
