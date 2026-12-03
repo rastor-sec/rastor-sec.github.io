@@ -1,0 +1,60 @@
+name: Sync engine version
+
+# Keeps the static fallback in index.html aligned with the latest engine
+# release. The page also refreshes the version from GitHub at runtime, so this
+# workflow mainly covers no-JavaScript visitors and crawlers. It is deliberately
+# not triggered by pushes to avoid commit loops.
+
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-engine-version
+  cancel-in-progress: true
+
+jobs:
+  sync:
+    name: Sync fallback version
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Resolve latest engine release
+        id: release
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=$(curl -fsSL --retry 3 \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer $GITHUB_TOKEN" \
+            https://api.github.com/repos/rastor-sec/engine/releases/latest \
+            | python3 -c 'import json,sys; print(json.load(sys.stdin)["tag_name"])')
+          python3 - "$tag" <<'PY'
+          import re, sys
+          if not re.fullmatch(r"v\d+\.\d+\.\d+", sys.argv[1]):
+              raise SystemExit(f"unexpected tag: {sys.argv[1]}")
+          print(sys.argv[1])
+          PY
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+
+      - name: Update static fallback
+        run: python3 tools/sync_version.py "${{ steps.release.outputs.tag }}"
+
+      - name: Commit if changed
+        run: |
+          set -euo pipefail
+          if git diff --quiet -- index.html; then
+            echo "index.html is already current"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          git commit -m "chore: sync engine version to ${{ steps.release.outputs.tag }}"
+          git push

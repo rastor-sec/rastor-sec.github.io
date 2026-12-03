@@ -29,9 +29,9 @@ at safe points instead of hiding behind the copy button.
 No dependencies, no build step, no tracking. Fonts are loaded from Google Fonts
 (Inter + JetBrains Mono) with system fallbacks.
 
-The engine is published as `rastor-sec/engine` v0.5.0: module, binaries, action
-and release assets. The GHCR container package was built by the release workflow
-but is private by default; set it to public in the organization package settings
+The engine is published as `rastor-sec/engine`: module, binaries, action and
+release assets. The GHCR container package is built by the release workflow but
+is private by default; set it to public in the organization package settings
 before the Docker command works anonymously.
 
 Add `?nofx=1` to disable the scroll reveal, useful for screenshots.
@@ -50,12 +50,22 @@ python -m http.server 8092
 index.html        landing page
 styles.css        black editorial design system
 script.js         tabs, copy, reveal
+assets/version.js runtime engine-version sync
 favicon.svg       black square with the trail mark
 404.html          not-found page
 assets/           social preview for Open Graph
 tools/og.py       regenerates assets/social-preview.png
+tools/sync_version.py updates the static version fallback
+.github/workflows/sync-version.yml daily fallback sync
 BRAND.md          what to change when the final name/logo is decided
 ```
+
+## Version sync
+
+The landing reads the latest engine release from the GitHub API at runtime and
+updates the visible version, Docker tag and Action tag. A scheduled workflow also
+updates the static fallback in `index.html` once a day, so no-JavaScript visitors
+and crawlers see a current version. No manual version bump is required.
 
 ## Deploy
 

@@ -84,7 +84,7 @@
   };
 
   if (!noFx && "IntersectionObserver" in window) {
-    const labels = document.querySelectorAll(".eyebrow, .kicker");
+    const labels = document.querySelectorAll(".eyebrow:not([data-no-decrypt]), .kicker");
     const labelObserver = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
