@@ -1,4 +1,4 @@
-﻿# Brand placeholders
+# Brand placeholders
 
 The page uses **Rastor** and `rastor.dev` as placeholders while the final domain
 and logo are decided.
@@ -83,12 +83,12 @@ The engine was renamed to Rastor in v0.2.0, in code and docs:
 | Go module | `github.com/rastor-sec/engine` |
 | Binary | `rastor` |
 | Docker image | `ghcr.io/rastor-sec/engine` |
-| GitHub Action | `rastor-sec/engine@v0.4.0` |
+| GitHub Action | `rastor-sec/engine@v0.5.0` |
 | Policy file | `.rastor.yml` |
 | Install command | `go install .../cmd/rastor@latest` |
 | Environment variables | `RASTOR_*` |
 
-The engine is published at `rastor-sec/engine` v0.4.0: module, binaries, action
+The engine is published at `rastor-sec/engine` v0.5.0: module, binaries, action
 and release assets. The GHCR image was pushed but is private by default; make
 the package public in the organization settings for the Docker command in
 `index.html` to work anonymously.

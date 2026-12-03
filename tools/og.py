@@ -37,7 +37,7 @@ img.paste(mark, (64, 40))
 
 # Header
 d.text((146, 42), "rastor", font=font("segoeuib.ttf", 30), fill=TEXT)
-d.text((146, 86), "OPEN SOURCE  ·  MIT  ·  V0.4.0", font=font("consola.ttf", 14), fill=DIM)
+d.text((146, 86), "OPEN SOURCE  ·  MIT  ·  V0.5.0", font=font("consola.ttf", 14), fill=DIM)
 
 # Headline in a light weight
 d.text((64, 190), "Your supply chain's", font=font("segoeuil.ttf", 64), fill=TEXT)

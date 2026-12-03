@@ -29,7 +29,7 @@ at safe points instead of hiding behind the copy button.
 No dependencies, no build step, no tracking. Fonts are loaded from Google Fonts
 (Inter + JetBrains Mono) with system fallbacks.
 
-The engine is published as `rastor-sec/engine` v0.4.0: module, binaries, action
+The engine is published as `rastor-sec/engine` v0.5.0: module, binaries, action
 and release assets. The GHCR container package was built by the release workflow
 but is private by default; set it to public in the organization package settings
 before the Docker command works anonymously.
