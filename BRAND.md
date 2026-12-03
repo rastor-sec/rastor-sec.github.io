@@ -1,19 +1,35 @@
 # Brand placeholders
 
-The page uses **rastro** and `rastro-sec.dev` as placeholders while the name and
-logo are decided.
+The page uses **rastro** and `rastro-sec.dev` as placeholders while the final
+name and logo are decided.
+
+## Visual language
+
+| Token | Value | Use |
+|---|---|---|
+| Background | `#000000` | page |
+| Panel | `#0a0a0a` | cards, install box |
+| Line | `#1b1b1b` | hairline borders and dividers |
+| Text | `#f4f4f4` | headings and body |
+| Muted | `#9a9a9a` | paragraphs |
+| Dim | `#6b6b6b` | labels, indices |
+| Magenta | `#d946ef` / `#ec4899` | hero glow only |
+| Green / red | `#4ade80` / `#f87171` | reachable / not reachable |
+
+Typography: **Inter** light (300) for headings, Inter 400 for body,
+**JetBrains Mono** for labels, code and the OCR-style indices.
 
 ## Name and domain
 
 | Where | What to change |
 |---|---|
 | `index.html` | `<title>`, meta description, OG/Twitter tags, JSON-LD `name` |
-| `index.html` | header `.brand` text and `data-text` |
+| `index.html` | header/footer/dock wordmark |
 | `index.html` | hero `h1` and `.lede` |
 | `index.html` | footer `© 2026 rastro` |
 | `index.html` | canonical, OG and Twitter URLs |
 | `robots.txt`, `sitemap.xml` | domain |
-| `favicon.svg` | the letter |
+| `favicon.svg` | the mark |
 
 Search and replace:
 
@@ -24,43 +40,27 @@ rg -l "rastro-sec.dev" .
 
 ## Logo
 
-The design currently uses a **text mark**: a small rounded square with the
-letter `r` next to the wordmark. When the final logo exists:
+The current mark is a **trail**: a curved path with a dot at the end, drawn as an
+inline SVG in three places (`header`, `footer`, `dock`) and in `favicon.svg`.
 
-1. Drop the files in `assets/` (SVG preferred).
-2. Replace `.brand-mark` and the wordmark in the header with the new lockup.
-3. Update `favicon.svg` or point `<link rel="icon">` to the new SVG.
-4. Replace `assets/social-preview.png` (1280x640) for link sharing.
+When the final logo exists:
 
-## Colors
+1. Replace the three inline SVG blocks (same markup).
+2. Replace `favicon.svg` with the new mark.
+3. Regenerate `assets/social-preview.png` with `python tools/og.py`, or replace
+   it with a 1280x640 image.
 
-Defined once at the top of `styles.css`:
+## Sections
 
-```css
---bg: #070b16;
---surface: #0c1424;
---line: #1d2a42;
---text: #e8eefb;
---muted: #9aa9c4;
---accent: #7aa2ff;
---accent-strong: #3b6bff;
-```
+`index.html` sections: hero, problem, setup, reach, compare, security, install,
+faq, final, footer. The numbers in the kickers (`01`, `02`, …) are manual; if you
+add a section, renumber the following ones.
 
-Changing `--accent` and `--accent-strong` re-themes buttons, links, the scan
-card and the scramble effect.
+## Motion
 
-## Scramble effect
-
-`script.js` resolves any element with `data-scramble` (final value in
-`data-text`) from random characters. It is used for the brand and the package
-names in the scan card. `?nofx=1` disables it for screenshots; reduced-motion
-users always see the final text.
-
-## Section map
-
-`index.html` sections: hero, strip, problem, features, compare, how, security,
-install, faq, final, footer. Numbers in the kickers are manual; if you add a
-section, renumber the following ones.
+The only animations are the scroll reveal and the fixed dock. `?nofx=1`
+disables the reveal; `prefers-reduced-motion` does the same and keeps the page
+static.
 
 ## Honesty checklist
 

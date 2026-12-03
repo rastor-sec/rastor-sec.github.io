@@ -1,4 +1,4 @@
-"""Generate the Open Graph image matching the current design.
+"""Generate the Open Graph image for the black editorial design.
 
 Run: python tools/og.py
 """
@@ -6,17 +6,13 @@ Run: python tools/og.py
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 W, H = 1280, 640
-BG = (7, 11, 22)
-SURFACE = (12, 20, 36)
-LINE = (29, 42, 66)
-TEXT = (232, 238, 251)
-MUTED = (154, 169, 196)
-DIM = (100, 116, 139)
-ACCENT = (122, 162, 255)
-ACCENT_STRONG = (59, 107, 255)
-GREEN = (52, 211, 153)
-RED = (248, 113, 113)
-AMBER = (251, 191, 36)
+BG = (0, 0, 0)
+TEXT = (244, 244, 244)
+MUTED = (154, 154, 154)
+DIM = (107, 107, 107)
+LINE = (27, 27, 27)
+MAGENTA = (217, 70, 239)
+PINK = (236, 72, 153)
 
 
 def font(name, size):
@@ -26,60 +22,46 @@ def font(name, size):
         return ImageFont.load_default(size)
 
 
-img = Image.new("RGB", (W, H), BG)
-d = ImageDraw.Draw(img)
-
-# Soft blue glow on the right.
+# Magenta glow on the right, like the hero.
 glow = Image.new("RGB", (W, H), BG)
 gd = ImageDraw.Draw(glow)
-gd.ellipse([760, -260, 1500, 520], fill=(22, 38, 78))
-glow = glow.filter(ImageFilter.GaussianBlur(90))
-img = Image.blend(img, glow, 0.55)
+gd.ellipse([620, -220, 1380, 560], fill=(70, 12, 78))
+gd.ellipse([820, 60, 1320, 620], fill=(90, 18, 70))
+glow = glow.filter(ImageFilter.GaussianBlur(120))
+img = Image.blend(Image.new("RGB", (W, H), BG), glow, 0.9)
 d = ImageDraw.Draw(img)
 
-# Header
-d.text((64, 48), "rastro", font=font("segoeuib.ttf", 34), fill=TEXT)
-d.text((64, 96), "OPEN SOURCE  ·  MIT  ·  v0.1.0", font=font("consola.ttf", 15), fill=DIM)
+# Trail mark
+def quadratic(p0, p1, p2, steps=48):
+    points = []
+    for i in range(steps + 1):
+        t = i / steps
+        x = (1 - t) ** 2 * p0[0] + 2 * (1 - t) * t * p1[0] + t * t * p2[0]
+        y = (1 - t) ** 2 * p0[1] + 2 * (1 - t) * t * p1[1] + t * t * p2[1]
+        points.append((x, y))
+    return points
 
-# Headline
-d.text((64, 150), "Know which dependencies", font=font("segoeuib.ttf", 54), fill=TEXT)
-d.text((64, 214), "can actually hurt you.", font=font("segoeuib.ttf", 54), fill=ACCENT)
+
+trail = quadratic((42, 62), (42, 26), (74, 28))
+d.line(trail, fill=TEXT, width=4, joint="curve")
+d.ellipse([69, 23, 79, 33], fill=TEXT)
+
+# Header
+d.text((90, 42), "rastro", font=font("segoeuib.ttf", 30), fill=TEXT)
+d.text((90, 86), "OPEN SOURCE  ·  MIT  ·  V0.1.0", font=font("consola.ttf", 14), fill=DIM)
+
+# Headline in a light weight
+d.text((64, 190), "Your supply chain's", font=font("segoeuil.ttf", 64), fill=TEXT)
+d.text((64, 266), "risk layer.", font=font("segoeuil.ttf", 64), fill=TEXT)
 
 # Subline
-d.text((66, 300), "Symbol-level reachability · EPSS/KEV prioritization · CI gates",
-       font=font("segoeui.ttf", 22), fill=MUTED)
+d.text((66, 380), "Symbol-level reachability · EPSS/KEV · CI gates",
+       font=font("segoeui.ttf", 21), fill=MUTED)
 
-# Mini scan card
-x0, y0, x1, y1 = 64, 370, 700, 582
-d.rounded_rectangle([x0, y0, x1, y1], radius=14, fill=SURFACE, outline=LINE, width=1)
-
-d.text((88, 392), "rastro scan --path .", font=font("consola.ttf", 15), fill=MUTED)
-
-stats = [("53", "dependencies"), ("15", "findings"), ("3", "reachable")]
-sx = 88
-for value, label in stats:
-    d.text((sx, 424), value, font=font("segoeuib.ttf", 28), fill=TEXT if label != "reachable" else ACCENT)
-    d.text((sx, 460), label.upper(), font=font("consola.ttf", 11), fill=DIM)
-    sx += 190
-
-rows = [
-    ("lodash 4.17.20", "HIGH", RED, "100", ACCENT),
-    ("axios 0.21.0", "HIGH", RED, "100", ACCENT),
-]
-ry = 488
-for package, sev, color, score, score_color in rows:
-    d.text((88, ry), package, font=font("consola.ttf", 15), fill=TEXT)
-    d.rounded_rectangle([250, ry - 2, 250 + 44, ry + 18], radius=4, fill=(40, 22, 28), outline=(90, 46, 52))
-    d.text((258, ry), sev, font=font("consola.ttf", 11), fill=color)
-    d.text((320, ry), "reachable", font=font("consola.ttf", 13), fill=GREEN)
-    d.text((430, ry), score, font=font("consola.ttf", 15), fill=score_color)
-    ry += 32
-
-d.text((88, 546), "policy PASSED · exit 0", font=font("consola.ttf", 13), fill=GREEN)
-
-# Footer line
-d.text((64, 600), "github.com/rastro-sec/engine", font=font("consola.ttf", 14), fill=DIM)
-d.text((W - 64 - 96, 600), "MIT", font=font("consola.ttf", 14), fill=DIM)
+# Bottom
+d.line([64, 520, 620, 520], fill=LINE, width=1)
+d.text((64, 546), "github.com/rastro-sec/engine", font=font("consola.ttf", 14), fill=DIM)
+d.text((W - 64 - 24, 546), "MIT", font=font("consola.ttf", 14), fill=DIM)
 
 img.save("assets/social-preview.png", optimize=True)
 print("saved assets/social-preview.png")

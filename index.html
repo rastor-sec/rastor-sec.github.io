@@ -3,20 +3,23 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>rastro — know which dependencies can actually hurt you</title>
-  <meta name="description" content="Rastro finds the vulnerable code that is reachable from your application, prioritizes it with EPSS and CISA KEV, and gates your CI on what matters. Open source, MIT.">
-  <meta name="theme-color" content="#070b16">
+  <title>rastro — your supply chain's risk layer</title>
+  <meta name="description" content="Rastro maps your code to the vulnerable symbols it actually calls, blocks the noise, and gates the merge. Open source, MIT.">
+  <meta name="theme-color" content="#000000">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 
   <meta property="og:type" content="website">
-  <meta property="og:title" content="rastro — know which dependencies can actually hurt you">
-  <meta property="og:description" content="Symbol-level reachability, EPSS/KEV prioritization and CI policy gates for npm, Go and PyPI. Open source, MIT.">
+  <meta property="og:title" content="rastro — your supply chain's risk layer">
+  <meta property="og:description" content="Maps your code to the vulnerable symbols it actually calls, blocks the noise, and gates the merge.">
   <meta property="og:image" content="https://rastro-sec.dev/assets/social-preview.png">
   <meta property="og:url" content="https://rastro-sec.dev/">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="rastro — know which dependencies can actually hurt you">
-  <meta name="twitter:description" content="Symbol-level reachability, EPSS/KEV prioritization and CI policy gates. Open source, MIT.">
+  <meta name="twitter:title" content="rastro — your supply chain's risk layer">
+  <meta name="twitter:description" content="Maps your code to the vulnerable symbols it actually calls, blocks the noise, and gates the merge.">
   <meta name="twitter:image" content="https://rastro-sec.dev/assets/social-preview.png">
   <link rel="canonical" href="https://rastro-sec.dev/">
 
@@ -37,324 +40,216 @@
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
-  <header class="nav">
-    <div class="wrap nav-inner">
-      <a class="brand" href="/" aria-label="rastro home">
-        <span class="brand-mark" aria-hidden="true">r</span>
-        <span class="scramble" data-scramble data-text="rastro">rastro</span>
-      </a>
-
-      <nav class="nav-links" aria-label="Main">
-        <a href="#problem">Why rastro</a>
-        <a href="#features">Features</a>
-        <a href="#how">How it works</a>
-        <a href="#security">Security</a>
-        <a href="https://github.com/rastro-sec/engine#readme">Docs</a>
-      </nav>
-
-      <div class="nav-actions">
-        <a class="btn btn-ghost" href="https://github.com/rastro-sec/engine">GitHub</a>
-        <a class="btn btn-solid" href="#install">Get started</a>
-        <button class="menu-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
-          <span></span><span></span>
-        </button>
-      </div>
-    </div>
-
-    <div class="mobile-nav" id="mobile-nav" hidden>
-      <a href="#problem">Why rastro</a>
-      <a href="#features">Features</a>
-      <a href="#how">How it works</a>
-      <a href="#security">Security</a>
-      <a href="#install">Install</a>
-      <a href="https://github.com/rastro-sec/engine#readme">Docs</a>
-    </div>
+  <header class="chrome">
+    <a class="logo" href="/" aria-label="rastro home">
+      <svg class="logo-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M5 20c0-6 3.5-8 7-8s5-2.5 5-7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="17" cy="4.5" r="2" fill="currentColor"/>
+      </svg>
+      <span>rastro</span>
+    </a>
+    <span class="spark" aria-hidden="true">✳</span>
   </header>
 
   <main id="main">
     <section class="hero">
-      <div class="wrap hero-grid">
-        <div class="hero-copy">
-          <p class="eyebrow">Open source · MIT · v0.1.0</p>
-          <h1>Know which dependencies can <span class="accent">actually hurt you</span>.</h1>
-          <p class="lede">
-            Rastro finds the vulnerable code that is reachable from your application,
-            prioritizes it with EPSS and CISA KEV, and gates your CI on what matters.
-            Not another list of four hundred findings.
-          </p>
-          <div class="cta-row">
-            <a class="btn btn-solid btn-lg" href="#install">Install in 30 seconds</a>
-            <a class="btn btn-ghost btn-lg" href="https://github.com/rastro-sec/engine">View on GitHub</a>
-          </div>
-          <ul class="trust">
-            <li>No source code leaves your machine</li>
-            <li>Single static binary</li>
-            <li>Works with GitHub Actions</li>
-          </ul>
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="wrap hero-inner">
+        <p class="eyebrow">Open source · MIT · v0.1.0</p>
+        <h1>Your supply chain's<br>risk layer.</h1>
+        <p class="lede">
+          Rastro maps your code to the vulnerable symbols it actually calls,
+          blocks the noise, and gates the merge. Each scan starts from what the
+          last one found.
+        </p>
+        <div class="actions">
+          <a class="btn" href="#install">Get started</a>
+          <a class="link-arrow" href="https://github.com/rastro-sec/engine#readme">Read the docs <span aria-hidden="true">→</span></a>
         </div>
-
-        <div class="scan-card" aria-label="Example scan result">
-          <div class="scan-head">
-            <span class="scan-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-            <code>rastro scan --path .</code>
-            <span class="badge">v0.1.0</span>
-          </div>
-
-          <div class="scan-summary">
-            <div><b>53</b><span>dependencies</span></div>
-            <div><b>15</b><span>findings</span></div>
-            <div><b class="accent">3</b><span>reachable</span></div>
-          </div>
-
-          <ul class="findings">
-            <li>
-              <div class="finding-top">
-                <code><span class="scramble" data-scramble data-text="lodash">lodash</span> 4.17.20</code>
-                <span class="sev sev-high">high</span>
-                <span class="prio">100</span>
-              </div>
-              <p>CVE-2021-23337 · <span class="reach">reachable</span> via <code>_.template</code></p>
-            </li>
-            <li>
-              <div class="finding-top">
-                <code><span class="scramble" data-scramble data-text="axios">axios</span> 0.21.0</code>
-                <span class="sev sev-high">high</span>
-                <span class="prio">100</span>
-              </div>
-              <p>CVE-2021-3749 · <span class="reach">reachable</span> module-wide</p>
-            </li>
-            <li>
-              <div class="finding-top">
-                <code><span class="scramble" data-scramble data-text="lodash">lodash</span> 4.17.20</code>
-                <span class="sev sev-med">medium</span>
-                <span class="prio muted">45</span>
-              </div>
-              <p>CVE-2020-28500 · <span class="muted">not used</span> · toNumber, trim</p>
-            </li>
-          </ul>
-
-          <div class="scan-foot">
-            <span class="ok-dot" aria-hidden="true"></span>
-            <span>policy PASSED</span>
-            <span class="muted">0 blocking · exit 0</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="strip" aria-label="Data sources and standards">
-      <div class="wrap strip-inner">
-        <span>OSV</span>
-        <span>CVSS v3.1</span>
-        <span>EPSS</span>
-        <span>CISA KEV</span>
-        <span>CycloneDX</span>
-        <span>SARIF 2.1.0</span>
-        <span>MIT</span>
       </div>
     </section>
 
     <section class="section" id="problem">
       <div class="wrap">
-        <header class="section-head">
-          <p class="kicker">01 — The problem</p>
-          <h2>Security teams don't need more findings. They need the right three.</h2>
-          <p class="section-lede">
-            A scanner that reports every dependency CVE is technically correct and
-            practically useless. Three things break the workflow.
-          </p>
-        </header>
+        <p class="kicker">01 — The problem</p>
+        <h2>Your scanner doesn't<br>read your code.</h2>
 
-        <div class="cards three">
-          <article class="card">
-            <p class="card-index">01</p>
-            <h3>Noise</h3>
-            <p>Severity alone ranks a package CVE the same whether it sits in a test helper or runs on every request. Teams drown before they triage.</p>
+        <div class="grid-box three">
+          <article class="cell">
+            <div class="cell-head"><span>Noise</span><span>01</span></div>
+            <div class="mock">
+              <div class="stat-line"><b>412</b><span>findings</span></div>
+              <div class="bars">
+                <i style="--w: 92%"></i><i style="--w: 78%"></i><i style="--w: 64%"></i>
+                <i style="--w: 41%"></i><i style="--w: 22%"></i><i style="--w: 9%"></i>
+              </div>
+              <div class="row"><span>worth fixing</span><span class="ok">3</span></div>
+            </div>
+            <h3>Everything is urgent</h3>
+            <p>Severity alone ranks a test helper the same as a package on every request. Teams drown before they triage.</p>
           </article>
-          <article class="card">
-            <p class="card-index">02</p>
-            <h3>False alarms</h3>
-            <p>A vulnerable package your code never calls is not the same risk as one on the hot path. Most tools cannot tell the difference.</p>
+
+          <article class="cell">
+            <div class="cell-head"><span>False alarms</span><span>02</span></div>
+            <div class="mock">
+              <div class="code-line"><span class="muted">import</span> { template } <span class="muted">from</span> <span class="str">'lodash'</span></div>
+              <div class="row"><span>_.template</span><span class="ok">called</span></div>
+              <div class="row"><span>_.get</span><span class="muted">not called</span></div>
+              <div class="row"><span>verdict</span><span class="ok">reachable</span></div>
+            </div>
+            <h3>Imported is not called</h3>
+            <p>A vulnerable package your code never calls is not the same risk as one on the hot path.</p>
           </article>
-          <article class="card">
-            <p class="card-index">03</p>
-            <h3>No gate</h3>
-            <p>A dashboard changes nothing. If the build does not fail, the finding will still be there next quarter, one severity level lower.</p>
+
+          <article class="cell">
+            <div class="cell-head"><span>No gate</span><span>03</span></div>
+            <div class="mock">
+              <div class="row"><span>report</span><span class="muted">dashboard</span></div>
+              <div class="row"><span>merge</span><span class="ok">allowed</span></div>
+              <div class="row"><span>next quarter</span><span class="bad">still there</span></div>
+              <div class="row"><span>exit code</span><span class="mono">0</span></div>
+            </div>
+            <h3>A report is not a gate</h3>
+            <p>If the build does not fail, the finding will still be there next quarter, one severity level lower.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="section" id="features">
+    <section class="section" id="setup">
       <div class="wrap">
-        <header class="section-head">
-          <p class="kicker">02 — What rastro does</p>
-          <h2>Context first. Then severity.</h2>
-          <p class="section-lede">
-            Four signals collapse into one priority score from 0 to 100, so the
-            first finding on the list is the first one worth fixing.
-          </p>
-        </header>
+        <p class="kicker">02 — How it works</p>
+        <h2>Set up once.<br>Your CI stays honest.</h2>
 
-        <div class="cards two">
-          <article class="card card-feature">
-            <div class="icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M4 18 10 11l4 3 6-8"/>
-                <circle cx="4" cy="18" r="1.4" fill="currentColor" stroke="none"/>
-                <circle cx="20" cy="6" r="1.4" fill="currentColor" stroke="none"/>
-              </svg>
+        <div class="grid-box three">
+          <article class="cell">
+            <div class="cell-head"><span>Import inventory</span><span>01</span></div>
+            <div class="mock">
+              <div class="row"><span>npm</span><span>118 packages</span></div>
+              <div class="row"><span>go</span><span>53 modules</span></div>
+              <div class="row"><span>pypi</span><span>24 pins</span></div>
+              <div class="row"><span>manifests</span><span>4</span></div>
+              <div class="row"><span class="ok">scan ready</span><span class="ok">195 deps</span></div>
             </div>
-            <h3>Symbol-level reachability</h3>
-            <p>
-              Go findings are confirmed with <code>govulncheck</code>: the vulnerable
-              symbol and the call path from your entry point. JS/TS findings are
-              correlated with the exported symbols your code actually uses.
-            </p>
-            <p class="card-foot">Same package, different risk.</p>
+            <h3>One command</h3>
+            <p>Point Rastro at the repository. It inventories npm, pnpm, yarn, Go and PyPI, and queries OSV for every package.</p>
           </article>
 
-          <article class="card card-feature">
-            <div class="icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-                <circle cx="12" cy="12" r="8"/>
-                <circle cx="12" cy="12" r="4"/>
-                <circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/>
-              </svg>
+          <article class="cell">
+            <div class="cell-head"><span>Connect reachability</span><span>02</span></div>
+            <div class="mock">
+              <div class="code-line"><span class="muted">$</span> rastro scan --path .</div>
+              <div class="row"><span>govulncheck</span><span class="ok">call path</span></div>
+              <div class="row"><span>js symbols</span><span class="ok">used exports</span></div>
+              <div class="row"><span>priority</span><span class="accent">100</span></div>
             </div>
-            <h3>Exploit intelligence</h3>
-            <p>
-              CVSS v3.1, FIRST EPSS and the CISA KEV catalog are combined with
-              directness and reachability. KEV findings jump to at least 95; EPSS
-              above 0.5 adds 15%.
-            </p>
-            <p class="card-foot">Prioritization security teams recognize.</p>
+            <h3>Symbol-level, not guesses</h3>
+            <p>Go findings are confirmed with govulncheck. JS/TS findings are matched against the exported symbols your code uses.</p>
           </article>
 
-          <article class="card card-feature">
-            <div class="icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                <path d="m12 3 8 4.5-8 4.5-8-4.5L12 3Z"/>
-                <path d="m4 12 8 4.5 8-4.5"/>
-                <path d="m4 16.5 8 4.5 8-4.5"/>
-              </svg>
+          <article class="cell">
+            <div class="cell-head"><span>Map and remember</span><span>03</span></div>
+            <div class="mock">
+              <div class="stat-line"><b>3</b><span>reachable</span></div>
+              <div class="row"><span>new</span><span class="bad">2</span></div>
+              <div class="row"><span>resolved</span><span class="ok">6</span></div>
+              <div class="row"><span>persistent</span><span class="muted">28</span></div>
+              <div class="row"><span>gate on</span><span>new only</span></div>
             </div>
-            <h3>Standards, not screenshots</h3>
-            <p>
-              JSON for automation, SARIF 2.1.0 for code scanning, and CycloneDX 1.5
-              SBOMs with a real dependency graph — <code>bom-ref</code> and
-              <code>dependsOn</code>, not a flat list.
-            </p>
-            <p class="card-foot">Artifacts other tools can consume.</p>
-          </article>
-
-          <article class="card card-feature">
-            <div class="icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 3 4.5 6v5.5c0 4.6 7.5 8.5 7.5 8.5s7.5-3.9 7.5-8.5V6L12 3Z"/>
-                <path d="m8.5 11.5 2.5 2.5 4.5-4.5"/>
-              </svg>
-            </div>
-            <h3>A gate, not a dashboard</h3>
-            <p>
-              <code>.rastro.yml</code> policies, suppressions with an expiry date,
-              and baseline mode that gates only on findings introduced by the
-              change. Exit code 1 when the policy blocks the merge.
-            </p>
-            <p class="card-foot">Works in CI from day one.</p>
+            <h3>Diff-based gates</h3>
+            <p>Fingerprints survive refactors. Baseline mode only fails on findings introduced by the change.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="section section-contrast" id="compare">
+    <section class="section" id="reach">
       <div class="wrap">
-        <header class="section-head">
-          <p class="kicker">03 — Why it matters</p>
-          <h2>Same lockfile. Different risk.</h2>
-          <p class="section-lede">
-            One advisory, two projects. The difference is whether the affected
-            symbol is called.
-          </p>
-        </header>
+        <p class="kicker">03 — What a scanner can't do</p>
+        <h2>Two things need<br>your code, not a list.</h2>
 
-        <div class="compare">
+        <div class="grid-box two">
+          <article class="cell">
+            <div class="cell-head"><span>Reachability</span><span>01</span></div>
+            <div class="mock">
+              <div class="guard-stats">
+                <div><span>Reachable</span><b class="ok">3</b></div>
+                <div><span>Noise</span><b class="bad">409</b></div>
+              </div>
+              <div class="row"><span class="mono">lodash · template</span><span class="ok">reachable · 100</span></div>
+              <div class="row"><span class="mono">lodash · toNumber</span><span class="bad">not called · 45</span></div>
+              <div class="row"><span class="mono">axios · module</span><span class="ok">reachable · 100</span></div>
+              <div class="row"><span class="mono">express · redirect</span><span class="bad">not called · 69</span></div>
+            </div>
+            <h3>The vulnerable path, or nothing</h3>
+            <p>A prompt, a report or a dashboard cannot tell whether the affected function runs. Rastro proves the call path before it raises the priority.</p>
+          </article>
+
+          <article class="cell">
+            <div class="cell-head"><span>Exploit intelligence</span><span>02</span></div>
+            <div class="mock">
+              <div class="guard-stats">
+                <div><span>EPSS</span><b>0.21</b></div>
+                <div><span>KEV</span><b class="bad">yes</b></div>
+              </div>
+              <div class="row"><span>CVSS v3.1</span><span class="mono">7.2</span></div>
+              <div class="row"><span>reachable</span><span class="ok">+15%</span></div>
+              <div class="row"><span>known exploited</span><span class="bad">floor 95</span></div>
+              <div class="row"><span>priority</span><span class="accent">100</span></div>
+            </div>
+            <h3>Exploited beats severe</h3>
+            <p>FIRST EPSS and CISA KEV are combined with reachability and directness, so the first finding is the first one worth fixing.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="compare">
+      <div class="wrap">
+        <p class="kicker">04 — Why it matters</p>
+        <h2>Same lockfile.<br>Different risk.</h2>
+
+        <div class="grid-box compare-box">
           <div class="compare-row compare-head">
             <span>Project</span>
             <span>lodash 4.17.20 · CVE-2021-23337</span>
             <span>Priority</span>
           </div>
           <div class="compare-row">
-            <span class="mono">uses <b>_.template</b></span>
-            <span><span class="tag tag-ok">reachable</span> symbol <code>template</code></span>
+            <span class="mono">uses _.template</span>
+            <span><span class="tag ok">reachable</span> symbol template</span>
             <span class="score">100</span>
           </div>
           <div class="compare-row">
-            <span class="mono">uses only <b>_.get</b></span>
-            <span><span class="tag tag-dim">not reachable</span> symbol_not_used <code>template</code></span>
+            <span class="mono">uses only _.get</span>
+            <span><span class="tag muted">not reachable</span> symbol_not_used template</span>
             <span class="score muted">66</span>
           </div>
         </div>
-        <p class="note">Verified against OSV: the same advisory, scored by what your code does — not by the package name.</p>
+        <p class="fine">Verified against OSV: the same advisory, scored by what your code does — not by the package name.</p>
       </div>
     </section>
 
-    <section class="section" id="how">
+    <section class="section" id="security">
       <div class="wrap">
-        <header class="section-head">
-          <p class="kicker">04 — How it works</p>
-          <h2>Three steps. No platform required.</h2>
-        </header>
+        <p class="kicker">05 — Security</p>
+        <h2>Built for people who<br>read the security page first.</h2>
 
-        <ol class="steps">
-          <li class="step">
-            <span class="step-no">01</span>
-            <h3>Scan</h3>
-            <p>Point Rastro at the repository. It inventories npm, pnpm, yarn, Go and PyPI, queries OSV and scans for secrets with Gitleaks.</p>
-            <pre class="snippet"><code>rastro scan --path . \
-  --format json --out report.json</code></pre>
-          </li>
-          <li class="step">
-            <span class="step-no">02</span>
-            <h3>Prioritize</h3>
-            <p>Reachability, directness, CVSS, EPSS and KEV collapse into a 0–100 priority. Ignore what cannot run; fix what can.</p>
-            <pre class="snippet"><code>"priority": 100, "reachable": true,
-"kev": false, "epss": 0.21</code></pre>
-          </li>
-          <li class="step">
-            <span class="step-no">03</span>
-            <h3>Gate</h3>
-            <p>Run it in the pull request with a baseline. Only new, reachable findings fail the build. Accepted risks expire.</p>
-            <pre class="snippet"><code>rastro scan --path . \
-  --policy .rastro.yml --baseline main.json</code></pre>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <section class="section section-contrast" id="security">
-      <div class="wrap">
-        <header class="section-head">
-          <p class="kicker">05 — Auditable by design</p>
-          <h2>You should not have to trust a black box.</h2>
-          <p class="section-lede">
-            Rastro is MIT licensed. The claims on this page are testable in the
-            repository.
-          </p>
-        </header>
-
-        <div class="cards three">
-          <article class="card">
-            <h3>What leaves your machine</h3>
-            <p>Only package coordinates — ecosystem, name, version — and CVE identifiers, sent to OSV, FIRST and CISA. Source code never leaves the host.</p>
+        <div class="grid-box three">
+          <article class="cell">
+            <div class="cell-head"><span>What leaves</span><span>01</span></div>
+            <h3>Coordinates, not code</h3>
+            <p>Only ecosystem, name, version and CVE identifiers are sent to OSV, FIRST and CISA. Source code never leaves the host.</p>
           </article>
-          <article class="card">
-            <h3>Secrets are redacted</h3>
-            <p>Gitleaks findings keep the rule, file and line. The matched secret value is never decoded, logged or stored — not even in the cache.</p>
+          <article class="cell">
+            <div class="cell-head"><span>Secrets</span><span>02</span></div>
+            <h3>Redacted by design</h3>
+            <p>Gitleaks findings keep the rule, file and line. The matched value is never decoded, logged or stored, not even in the cache.</p>
           </article>
-          <article class="card">
-            <h3>Deterministic output</h3>
-            <p>Findings are identified by fingerprints derived from identity, so refactors do not create noise and the same input produces the same report.</p>
+          <article class="cell">
+            <div class="cell-head"><span>Determinism</span><span>03</span></div>
+            <h3>Same input, same report</h3>
+            <p>Fingerprints are derived from identity, so refactors do not create noise and repeated scans converge on the same result.</p>
           </article>
         </div>
       </div>
@@ -362,11 +257,8 @@
 
     <section class="section" id="install">
       <div class="wrap">
-        <header class="section-head">
-          <p class="kicker">06 — Install</p>
-          <h2>Choose your runner.</h2>
-          <p class="section-lede">One static binary. Optional Gitleaks and govulncheck are auto-detected.</p>
-        </header>
+        <p class="kicker">06 — Install</p>
+        <h2>Run it.</h2>
 
         <div class="install">
           <div class="tabs" role="tablist" aria-label="Install options">
@@ -376,38 +268,35 @@
           </div>
 
           <div class="tab-panel" id="tab-cli" role="tabpanel" aria-labelledby="tab-btn-cli">
-            <pre class="snippet big"><code>go install github.com/rastro-sec/engine/cmd/rastro@latest
+            <pre><code>go install github.com/rastro-sec/engine/cmd/rastro@latest
 rastro scan --path . --format json --out report.json</code><button class="copy" data-copy="go install github.com/rastro-sec/engine/cmd/rastro@latest&#10;rastro scan --path . --format json --out report.json" aria-label="Copy CLI commands">copy</button></pre>
           </div>
 
           <div class="tab-panel" id="tab-docker" role="tabpanel" aria-labelledby="tab-btn-docker" hidden>
-            <pre class="snippet big"><code>docker run --rm -v "$PWD:/src" \
+            <pre><code>docker run --rm -v "$PWD:/src" \
   ghcr.io/rastro-sec/engine:v0.1.0 scan --path /src</code><button class="copy" data-copy="docker run --rm -v &quot;$PWD:/src&quot; ghcr.io/rastro-sec/engine:v0.1.0 scan --path /src" aria-label="Copy Docker command">copy</button></pre>
           </div>
 
           <div class="tab-panel" id="tab-action" role="tabpanel" aria-labelledby="tab-btn-action" hidden>
-            <pre class="snippet big"><code>- uses: rastro-sec/engine@v0.1.0
+            <pre><code>- uses: rastro-sec/engine@v0.1.0
   with:
     policy: .rastro.yml
     upload-sarif: 'true'</code><button class="copy" data-copy="- uses: rastro-sec/engine@v0.1.0&#10;  with:&#10;    policy: .rastro.yml&#10;    upload-sarif: 'true'" aria-label="Copy Action snippet">copy</button></pre>
           </div>
-
-          <p class="install-note">
-            Full documentation:
-            <a href="https://github.com/rastro-sec/engine#readme">README</a> ·
-            <a href="https://github.com/rastro-sec/engine/blob/main/docs/CI.md">CI integration</a> ·
-            <a href="https://github.com/rastro-sec/engine/blob/main/CHANGELOG.md">Changelog</a>
-          </p>
         </div>
+
+        <p class="fine install-links">
+          <a href="https://github.com/rastro-sec/engine#readme">README</a> ·
+          <a href="https://github.com/rastro-sec/engine/blob/main/docs/CI.md">CI integration</a> ·
+          <a href="https://github.com/rastro-sec/engine/blob/main/CHANGELOG.md">Changelog</a>
+        </p>
       </div>
     </section>
 
     <section class="section" id="faq">
       <div class="wrap">
-        <header class="section-head">
-          <p class="kicker">07 — FAQ</p>
-          <h2>Questions, answered.</h2>
-        </header>
+        <p class="kicker">07 — FAQ</p>
+        <h2>Questions, answered.</h2>
 
         <div class="faq">
           <details open>
@@ -434,51 +323,50 @@ rastro scan --path . --format json --out report.json</code><button class="copy" 
       </div>
     </section>
 
-    <section class="section final">
-      <div class="wrap final-inner">
-        <p class="kicker">Start with one repository</p>
-        <h2>Find the path. Close it.</h2>
-        <div class="cta-row">
-          <a class="btn btn-solid btn-lg" href="https://github.com/rastro-sec/engine">Star on GitHub</a>
-          <a class="btn btn-ghost btn-lg" href="#install">Read the install guide</a>
+    <section class="final">
+      <div class="wrap">
+        <h2>Find the path.<br>Close it.</h2>
+        <div class="actions">
+          <a class="btn" href="https://github.com/rastro-sec/engine">Star on GitHub</a>
+          <a class="link-arrow" href="#install">Install guide <span aria-hidden="true">→</span></a>
         </div>
-        <p class="note">MIT licensed. No account. No upload. No telemetry.</p>
+        <p class="fine">MIT licensed. No account. No upload. No telemetry.</p>
       </div>
     </section>
   </main>
 
   <footer class="footer">
-    <div class="wrap footer-grid">
-      <div class="footer-brand">
-        <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">r</span><span>rastro</span></a>
-        <p>Supply-chain security that answers the only question that matters: can it run here?</p>
-      </div>
-      <div class="footer-col">
-        <h4>Product</h4>
-        <a href="#features">Features</a>
-        <a href="#how">How it works</a>
-        <a href="#install">Install</a>
-        <a href="https://github.com/rastro-sec/engine/releases">Releases</a>
-      </div>
-      <div class="footer-col">
-        <h4>Resources</h4>
-        <a href="https://github.com/rastro-sec/engine#readme">Documentation</a>
-        <a href="https://github.com/rastro-sec/engine/blob/main/docs/CI.md">CI integration</a>
-        <a href="https://github.com/rastro-sec/engine/blob/main/docs/ROADMAP.md">Roadmap</a>
-        <a href="https://github.com/rastro-sec/engine/blob/main/CHANGELOG.md">Changelog</a>
-      </div>
-      <div class="footer-col">
-        <h4>Project</h4>
+    <div class="wrap footer-inner">
+      <span class="logo small">
+        <svg class="logo-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M5 20c0-6 3.5-8 7-8s5-2.5 5-7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="17" cy="4.5" r="2" fill="currentColor"/>
+        </svg>
+        <span>rastro</span>
+      </span>
+      <nav aria-label="Footer">
         <a href="https://github.com/rastro-sec/engine">GitHub</a>
+        <a href="https://github.com/rastro-sec/engine/blob/main/docs/ROADMAP.md">Roadmap</a>
         <a href="https://github.com/rastro-sec/engine/blob/main/SECURITY.md">Security</a>
-        <a href="https://github.com/rastro-sec/engine/blob/main/LICENSE">MIT license</a>
-      </div>
-    </div>
-    <div class="wrap footer-bottom">
-      <span>© 2026 rastro</span>
-      <span>Built in Uruguay. Made for CI.</span>
+        <a href="https://github.com/rastro-sec/engine/blob/main/LICENSE">MIT</a>
+      </nav>
+      <span class="fine">© 2026 rastro · built in uruguay</span>
     </div>
   </footer>
+
+  <nav class="dock" aria-label="Quick navigation">
+    <a class="dock-brand" href="#main" aria-label="Top">
+      <svg class="logo-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M5 20c0-6 3.5-8 7-8s5-2.5 5-7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="17" cy="4.5" r="2" fill="currentColor"/>
+      </svg>
+    </a>
+    <a href="#setup">How it works</a>
+    <a href="#reach">Why it matters</a>
+    <a href="#security">Security</a>
+    <span class="dock-dots" aria-hidden="true">## ## · · ·</span>
+    <a class="btn dock-cta" href="#install">Get started</a>
+  </nav>
 
   <script src="script.js" defer></script>
 </body>
