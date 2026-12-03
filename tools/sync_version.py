@@ -15,6 +15,10 @@ from pathlib import Path
 SEMVER = re.compile(r"^v\d+\.\d+\.\d+$")
 
 
+def parse_semver(value: str) -> tuple[int, ...]:
+    return tuple(int(part) for part in value.removeprefix("v").split("."))
+
+
 def main() -> int:
     if len(sys.argv) != 2:
         print("usage: sync_version.py vX.Y.Z", file=sys.stderr)
@@ -38,6 +42,11 @@ def main() -> int:
     if not SEMVER.match(old_version):
         print(f"unexpected current version: {old_version!r}", file=sys.stderr)
         return 1
+    if parse_semver(tag) < parse_semver(old_version):
+        # A push can reach this script before a release is public; never
+        # downgrade the static fallback to an older release.
+        print(f"index.html is newer ({old_version}) than release {tag}; skipping")
+        return 0
 
     old_semver = old_version.removeprefix("v")
     new_semver = tag.removeprefix("v")
