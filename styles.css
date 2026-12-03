@@ -393,9 +393,64 @@ img { display: block; max-width: 100%; }
 .reveal { opacity: 0; transform: translateY(14px); transition: opacity 0.7s ease, transform 0.7s ease; }
 .reveal.is-visible { opacity: 1; transform: none; }
 
+/* Headings wipe in from the left, like a scan passing over the page. */
+.motion .section > .wrap > h2.title-scan.is-in {
+  animation: title-wipe 1s cubic-bezier(0.22, 0.7, 0.25, 1) both;
+}
+@keyframes title-wipe {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+
+/* Hero headline fades up once. */
+.motion .hero h1 {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.9s ease, transform 0.9s ease;
+}
+.motion .hero h1.is-in { opacity: 1; transform: none; }
+
+/* Mockup rows arrive in sequence when the card enters the viewport. */
+.motion .cell .mock > * {
+  opacity: 0;
+  transform: translateY(6px);
+}
+.motion .cell.in-view .mock > * {
+  animation: row-in 0.5s ease forwards;
+  animation-delay: calc(var(--i, 0) * 55ms);
+}
+
+@keyframes row-in {
+  to { opacity: 1; transform: none; }
+}
+
+/* Trail scan head and active stop pulse. */
+.trail-head {
+  position: absolute; top: 50%; left: 0;
+  width: 5px; height: 5px; border-radius: 50%;
+  background: #fff; transform: translate(-50%, -50%);
+  box-shadow: 0 0 8px 2px rgba(255, 255, 255, 0.35);
+  transition: left 0.12s linear;
+}
+.stop.active::before {
+  content: "";
+  position: absolute; inset: -4px; border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  animation: stop-pulse 2.6s ease-out infinite;
+}
+@keyframes stop-pulse {
+  0% { transform: scale(0.6); opacity: 0.9; }
+  70% { transform: scale(1.7); opacity: 0; }
+  100% { opacity: 0; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; transition: none; }
+  .motion .hero h1, .motion .section > .wrap > h2.title-scan { opacity: 1; transform: none; clip-path: none; }
+  .motion .section > .wrap > h2.title-scan.is-in { animation: none; }
+  .motion .cell .mock > * { opacity: 1; transform: none; animation: none; }
+  .stop.active::before { animation: none; }
 }
 
 /* ---------- Responsive ---------- */

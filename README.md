@@ -18,6 +18,10 @@ trail-style progress navigation.
 10. Trail navigation: a progress line with one stop per section, plus a footer
     closed by an oversized wordmark and a magenta dot.
 
+Motion (all off with `?nofx=1` or reduced motion): mono kickers decrypt from
+random characters, section headings wipe in like a scan, mockup rows arrive in
+sequence, numbers count up to their value and the trail grows a scan head.
+
 No dependencies, no build step, no tracking. Fonts are loaded from Google Fonts
 (Inter + JetBrains Mono) with system fallbacks.
 

@@ -63,9 +63,15 @@ add a section, renumber the following ones.
 
 ## Motion
 
-The only animations are the scroll reveal and the trail progress line. `?nofx=1`
-disables the reveal; `prefers-reduced-motion` does the same and keeps the page
-static.
+When a section enters the viewport:
+
+- the mono kicker decrypts from random characters;
+- the heading wipes in from the left, like a scan passing over the page;
+- mockup rows arrive in sequence and numbers count up to their value;
+- the trail fills, its scan head advances and the active stop pulses.
+
+`?nofx=1` disables all of it (including the reveal); `prefers-reduced-motion`
+does the same and keeps the page static.
 
 ## Honesty checklist
 
