@@ -1,28 +1,30 @@
-# Rastro — landing page
+# rastro — landing page
 
-Static marketing site for the Rastro supply-chain engine. No build step, no
-dependencies, no tracking.
+Minimal, terminal-style landing page for the rastro supply-chain engine.
 
-## Preview locally
+- One page, one column, no cards, no gradients, no tracking.
+- Monospace type, phosphor green accent, subtle CRT scanlines.
+- Names resolve from random characters on load and on scroll; nav labels glitch
+  on hover. The effect is disabled under `prefers-reduced-motion`.
+- No dependencies: plain HTML, CSS and ~100 lines of JavaScript.
+
+## Preview
 
 ```bash
 python -m http.server 8092
-# open http://localhost:8092
+# http://localhost:8092
 ```
-
-Any static server works (`npx serve`, `php -S`, etc.).
 
 ## Structure
 
 ```
-index.html        landing page
-styles.css        design system and layout
-script.js         nav, tabs, copy buttons, reveal, scroll spy
-assets/           logo, wordmark and social preview
-404.html          not-found page
-robots.txt        crawler rules (update the sitemap URL)
-sitemap.xml       single-URL sitemap (update the domain)
-BRAND.md          what to change when the name/domain is decided
+index.html        single-page site
+styles.css        terminal design system
+script.js         scramble/decrypt effect, copy button
+favicon.svg       minimal favicon
+404.html          terminal-style not found
+assets/           social preview for Open Graph
+BRAND.md          what to change when the final name/logo is decided
 ```
 
 ## Deploy
@@ -32,7 +34,7 @@ BRAND.md          what to change when the name/domain is decided
 1. Push this folder to a repository.
 2. Cloudflare Pages → *Create a project* → connect the repository.
 3. Build command: none. Output directory: `/`.
-4. Add the custom domain (`rastro.one` or the chosen one) in *Custom domains*.
+4. Add the custom domain in *Custom domains*.
 
 ### Vercel
 
@@ -40,18 +42,13 @@ BRAND.md          what to change when the name/domain is decided
 npx vercel --prod
 ```
 
-Framework preset: **Other**. Output directory: `.`.
-
 ### GitHub Pages
 
-1. Push the folder to a repository.
-2. Settings → Pages → *Deploy from a branch* → `main` / root.
+Settings → Pages → *Deploy from a branch* → `main` / root.
 
 ## Notes
 
-- The site is intentionally dependency-free: system fonts, plain CSS and 60 lines
-  of JavaScript. It loads in one request for the HTML plus one for the CSS.
-- Every claim on the page corresponds to a feature verified in the engine
-  repository; keep it that way.
-- `BRAND.md` lists every place where the product name, tagline and domain
-  appear, for when the final name is decided.
+- Update `robots.txt`, `sitemap.xml` and the canonical/OG URLs when the final
+  domain is chosen.
+- Every claim on the page maps to a feature in the engine repository; keep it
+  that way.
