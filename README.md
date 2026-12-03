@@ -1,4 +1,4 @@
-# rastro — landing page
+# Rastor — landing page
 
 Black editorial landing page, designed after the visual language of `rastro.one`:
 pure black, light oversized type, one magenta glow, hairline product cards and a
@@ -28,6 +28,10 @@ at safe points instead of hiding behind the copy button.
 
 No dependencies, no build step, no tracking. Fonts are loaded from Google Fonts
 (Inter + JetBrains Mono) with system fallbacks.
+
+The engine identifiers (repository, binary, Docker image, action and policy file)
+still use `rastro`; the landing is branded Rastor ahead of that rename. See
+`BRAND.md` for the exact pending items.
 
 Add `?nofx=1` to disable the scroll reveal, useful for screenshots.
 

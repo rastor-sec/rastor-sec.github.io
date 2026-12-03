@@ -47,7 +47,7 @@ d.line(trail, fill=TEXT, width=4, joint="curve")
 d.ellipse([69, 23, 79, 33], fill=TEXT)
 
 # Header
-d.text((90, 42), "rastro", font=font("segoeuib.ttf", 30), fill=TEXT)
+d.text((90, 42), "rastor", font=font("segoeuib.ttf", 30), fill=TEXT)
 d.text((90, 86), "OPEN SOURCE  ·  MIT  ·  V0.1.0", font=font("consola.ttf", 14), fill=DIM)
 
 # Headline in a light weight

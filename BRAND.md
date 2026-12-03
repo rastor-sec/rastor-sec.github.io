@@ -1,7 +1,8 @@
 # Brand placeholders
 
-The page uses **rastro** and `rastro-sec.dev` as placeholders while the final
-name and logo are decided.
+The page uses **Rastor** and `rastor.dev` as placeholders while the final domain
+and logo are decided. The engine identifiers still use `rastro` until the
+repository and release are renamed (see the pending section below).
 
 ## Visual language
 
@@ -21,7 +22,7 @@ Typography: **Inter** light (300) for headings, Inter 400 for body,
 
 Our signature lives at the bottom: a **trail navigation** — a thin route line
 with one stop per section that fills as you scroll — instead of a floating pill,
-and a footer that closes with an oversized `rastro` wordmark and a magenta dot.
+and a footer that closes with an oversized `rastor` wordmark and a magenta dot.
 The top-right corner shows the version in mono, not an icon.
 
 ## Name and domain
@@ -31,7 +32,7 @@ The top-right corner shows the version in mono, not an icon.
 | `index.html` | `<title>`, meta description, OG/Twitter tags, JSON-LD `name` |
 | `index.html` | header/footer/trail wordmark |
 | `index.html` | hero `h1` and `.lede` |
-| `index.html` | footer `© 2026 rastro` |
+| `index.html` | footer `© 2026 Rastor` |
 | `index.html` | canonical, OG and Twitter URLs |
 | `robots.txt`, `sitemap.xml` | domain |
 | `favicon.svg` | the mark |
@@ -39,8 +40,8 @@ The top-right corner shows the version in mono, not an icon.
 Search and replace:
 
 ```bash
-rg -l "rastro" .
-rg -l "rastro-sec.dev" .
+rg -l "Rastor" .
+rg -l "rastor.dev" .
 ```
 
 ## Logo
@@ -72,6 +73,26 @@ When a section enters the viewport:
 
 `?nofx=1` disables all of it (including the reveal); `prefers-reduced-motion`
 does the same and keeps the page static.
+
+## Engine identifiers (pending)
+
+The landing is branded Rastor, but the open-source engine still ships as
+`rastro`. A full rename touches all of these together:
+
+| Identifier | Current | Target |
+|---|---|---|
+| Repository | `github.com/rastro-sec/engine` | `github.com/rastor-sec/engine` |
+| Go module | `github.com/rastro-sec/engine` | `github.com/rastor-sec/engine` |
+| Binary | `rastro` | `rastor` |
+| Docker image | `ghcr.io/rastro-sec/engine` | `ghcr.io/rastor-sec/engine` |
+| GitHub Action | `rastro-sec/engine@v0.1.0` | `rastor-sec/engine@v0.2.0` |
+| Policy file | `.rastro.yml` | `.rastor.yml` |
+| Install command | `go install .../cmd/rastro@latest` | `go install .../cmd/rastor@latest` |
+
+The repository rename must happen on GitHub (org/repo settings) and then a new
+release must be cut so the image and action exist under the new names. Until
+then, the links and commands in `index.html` keep pointing to the working
+`rastro` release on purpose.
 
 ## Honesty checklist
 
