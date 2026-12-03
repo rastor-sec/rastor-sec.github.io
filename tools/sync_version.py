@@ -41,8 +41,10 @@ def main() -> int:
 
     old_semver = old_version.removeprefix("v")
     new_semver = tag.removeprefix("v")
-    # Replace the tag first, then the bare semver used by the Docker command.
-    text = text.replace(old_version, tag).replace(old_semver, new_semver)
+    # A single bare-semver replacement also updates the v-prefixed tags. Doing
+    # it once avoids re-processing a new version that contains the old number
+    # (for example v0.5.0 -> v10.5.0).
+    text = text.replace(old_semver, new_semver)
     index.write_text(text, encoding="utf-8")
     print(f"index.html: {old_version} -> {tag}")
     return 0
