@@ -5,16 +5,37 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>404 — Rastor</title>
   <meta name="robots" content="noindex">
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="stylesheet" href="styles.css">
+  <meta name="theme-color" content="#000000">
+  <!-- Absolute paths so the 404 keeps its styles and logo on deep URLs. -->
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-  <main style="flex:1;display:flex;align-items:center">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="chrome">
+    <a class="logo" href="/" aria-label="Rastor home">
+      <img class="logo-mark" src="/assets/logo.svg" alt="" width="20" height="20">
+      <span>rastor</span>
+    </a>
+    <span class="version">404</span>
+  </header>
+
+  <main id="main">
     <section class="hero">
-      <p class="meta">// 404</p>
-      <h1>this path ends here<span class="cursor" aria-hidden="true"></span></h1>
-      <p class="sub">The page you were looking for does not exist. The engine still does.</p>
-      <p class="more"><a href="/">← back to the start</a> · <a href="https://github.com/rastor-sec/engine">github</a></p>
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="wrap hero-inner">
+        <p class="eyebrow">// 404 — not found</p>
+        <h1>This path<br>ends here.</h1>
+        <p class="lede">The page you were looking for does not exist. The engine still does.</p>
+        <div class="actions">
+          <a class="btn" href="/">Back to the start</a>
+          <a class="link-arrow" href="https://github.com/rastor-sec/engine">GitHub <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
     </section>
   </main>
 </body>
