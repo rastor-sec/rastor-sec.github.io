@@ -29,10 +29,10 @@ at safe points instead of hiding behind the copy button.
 No dependencies, no build step, no tracking. Fonts are loaded from Google Fonts
 (Inter + JetBrains Mono) with system fallbacks.
 
-The engine is renamed to Rastor too (v0.2.0): repository, binary, Docker image,
-action, policy file and environment variables. Renaming the GitHub org/repo and
-publishing the v0.2.0 release are the only remaining steps; until then the links
-in the page point to `rastor-sec` and will not resolve.
+The engine is published as `rastor-sec/engine` v0.2.0: module, binaries, action
+and release assets. The GHCR container package was built by the release workflow
+but is private by default; set it to public in the organization package settings
+before the Docker command works anonymously.
 
 Add `?nofx=1` to disable the scroll reveal, useful for screenshots.
 

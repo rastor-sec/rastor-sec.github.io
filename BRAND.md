@@ -88,10 +88,10 @@ The engine was renamed to Rastor in v0.2.0, in code and docs:
 | Install command | `go install .../cmd/rastor@latest` |
 | Environment variables | `RASTOR_*` |
 
-The rename is committed on `main` in the engine repository and tagged `v0.2.0`
-locally. Publishing requires renaming the GitHub organization/repository and
-pushing the tag; until then, links and install commands in `index.html` point to
-`rastor-sec` and will not resolve.
+The engine is published at `rastor-sec/engine` v0.2.0: module, binaries, action
+and release assets. The GHCR image was pushed but is private by default; make
+the package public in the organization settings for the Docker command in
+`index.html` to work anonymously.
 
 ## Honesty checklist
 
