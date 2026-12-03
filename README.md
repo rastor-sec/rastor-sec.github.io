@@ -22,6 +22,10 @@ Motion (all off with `?nofx=1` or reduced motion): mono kickers decrypt from
 random characters, section headings wipe in like a scan, mockup rows arrive in
 sequence, numbers count up to their value and the trail grows a scan head.
 
+On mobile the grid collapses to one column, section spacing tightens, the trail
+becomes a two-row bar with the current section label, and install commands wrap
+at safe points instead of hiding behind the copy button.
+
 No dependencies, no build step, no tracking. Fonts are loaded from Google Fonts
 (Inter + JetBrains Mono) with system fallbacks.
 
