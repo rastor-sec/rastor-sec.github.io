@@ -1,4 +1,4 @@
-"""Generate the Open Graph image for the black editorial design.
+"""Generate the 1280x640 Open Graph image with the Rastor mark.
 
 Run: python tools/og.py
 """
@@ -11,8 +11,8 @@ TEXT = (244, 244, 244)
 MUTED = (154, 154, 154)
 DIM = (107, 107, 107)
 LINE = (27, 27, 27)
-MAGENTA = (217, 70, 239)
-PINK = (236, 72, 153)
+GLOW = (70, 12, 78)
+PINK = (90, 18, 70)
 
 
 def font(name, size):
@@ -25,37 +25,26 @@ def font(name, size):
 # Magenta glow on the right, like the hero.
 glow = Image.new("RGB", (W, H), BG)
 gd = ImageDraw.Draw(glow)
-gd.ellipse([620, -220, 1380, 560], fill=(70, 12, 78))
-gd.ellipse([820, 60, 1320, 620], fill=(90, 18, 70))
+gd.ellipse([620, -220, 1380, 560], fill=GLOW)
+gd.ellipse([820, 60, 1320, 620], fill=PINK)
 glow = glow.filter(ImageFilter.GaussianBlur(120))
 img = Image.blend(Image.new("RGB", (W, H), BG), glow, 0.9)
 d = ImageDraw.Draw(img)
 
-# Trail mark
-def quadratic(p0, p1, p2, steps=48):
-    points = []
-    for i in range(steps + 1):
-        t = i / steps
-        x = (1 - t) ** 2 * p0[0] + 2 * (1 - t) * t * p1[0] + t * t * p2[0]
-        y = (1 - t) ** 2 * p0[1] + 2 * (1 - t) * t * p1[1] + t * t * p2[1]
-        points.append((x, y))
-    return points
-
-
-trail = quadratic((42, 62), (42, 26), (74, 28))
-d.line(trail, fill=TEXT, width=4, joint="curve")
-d.ellipse([69, 23, 79, 33], fill=TEXT)
+# Mark from the supplied logo (white glyph on black).
+mark = Image.open("assets/logo-mark.png").convert("RGB").resize((64, 64), Image.LANCZOS)
+img.paste(mark, (64, 40))
 
 # Header
-d.text((90, 42), "rastor", font=font("segoeuib.ttf", 30), fill=TEXT)
-d.text((90, 86), "OPEN SOURCE  ·  MIT  ·  V0.4.0", font=font("consola.ttf", 14), fill=DIM)
+d.text((146, 42), "rastor", font=font("segoeuib.ttf", 30), fill=TEXT)
+d.text((146, 86), "OPEN SOURCE  ·  MIT  ·  V0.4.0", font=font("consola.ttf", 14), fill=DIM)
 
 # Headline in a light weight
 d.text((64, 190), "Your supply chain's", font=font("segoeuil.ttf", 64), fill=TEXT)
 d.text((64, 266), "risk layer.", font=font("segoeuil.ttf", 64), fill=TEXT)
 
 # Subline
-d.text((66, 380), "Symbol-level reachability · EPSS/KEV · CI gates",
+d.text((66, 380), "Reachability evidence · EPSS/KEV · CI gates",
        font=font("segoeui.ttf", 21), fill=MUTED)
 
 # Bottom
