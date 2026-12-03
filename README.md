@@ -1,28 +1,44 @@
 # rastro — landing page
 
-Minimal, terminal-style landing page for the rastro supply-chain engine.
+Professional dark landing page for the rastro supply-chain engine.
 
-- One page, one column, no cards, no gradients, no tracking.
-- Monospace type, phosphor green accent, subtle CRT scanlines.
-- Names resolve from random characters on load and on scroll; nav labels glitch
-  on hover. The effect is disabled under `prefers-reduced-motion`.
-- No dependencies: plain HTML, CSS and ~100 lines of JavaScript.
+## What is here
+
+One page with the structure that security buyers expect:
+
+1. Hero with a product scan card (dependencies, findings, reachable, priority).
+2. Trust strip: OSV, CVSS, EPSS, KEV, CycloneDX, SARIF, MIT.
+3. Problem: noise, false alarms, no gate.
+4. Features: symbol-level reachability, exploit intelligence, standards, policy gate.
+5. Same lockfile, different risk: the 100 vs 66 comparison.
+6. How it works: scan, prioritize, gate.
+7. Security: what leaves the machine, secret redaction, determinism.
+8. Install: CLI, Docker and GitHub Action tabs.
+9. FAQ with native `<details>`.
+10. Final CTA and a four-column footer.
+
+Design: dark navy, blue accent (`#7aa2ff` / `#3b6bff`), sans-serif prose,
+monospace labels and code. No dependencies, no build step, no tracking.
+
+The brand and the package names in the scan card resolve from random characters
+on load. Add `?nofx=1` to the URL (or enable reduced motion) to disable it.
 
 ## Preview
 
 ```bash
 python -m http.server 8092
 # http://localhost:8092
+# http://localhost:8092/?nofx=1   (no scramble, useful for screenshots)
 ```
 
 ## Structure
 
 ```
-index.html        single-page site
-styles.css        terminal design system
-script.js         scramble/decrypt effect, copy button
-favicon.svg       minimal favicon
-404.html          terminal-style not found
+index.html        landing page
+styles.css        design system
+script.js         scramble, tabs, copy, mobile nav
+favicon.svg       blue mark
+404.html          not-found page
 assets/           social preview for Open Graph
 BRAND.md          what to change when the final name/logo is decided
 ```

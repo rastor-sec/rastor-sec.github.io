@@ -1,20 +1,19 @@
 (() => {
-  const CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!<>-_\\/[]{}=+*^?#";
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const noFx = reducedMotion || new URLSearchParams(window.location.search).has("nofx");
+  const CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
 
-  // Resolve text from random characters. The final string is stored in
-  // data-text so repeated runs always converge to the real name.
-  const scramble = (element, duration = 750) => {
+  // Names resolve from random characters. A subtle nod to the terminal,
+  // limited to the brand and package names.
+  const scramble = (element, duration = 620) => {
     const finalText = element.dataset.text || element.textContent;
     element.dataset.text = finalText;
-    if (reducedMotion) {
+    if (reducedMotion || element.dataset.scrambling === "true") {
       element.textContent = finalText;
       return;
     }
-    if (element.dataset.scrambling === "true") return;
     element.dataset.scrambling = "true";
     element.classList.add("scrambling");
-
     const start = performance.now();
     const step = (now) => {
       const progress = Math.min(1, (now - start) / duration);
@@ -22,13 +21,9 @@
       let output = "";
       for (let i = 0; i < finalText.length; i += 1) {
         const char = finalText[i];
-        if (char === " ") {
-          output += " ";
-        } else if (i < revealed) {
-          output += char;
-        } else {
-          output += CHARS[Math.floor(Math.random() * CHARS.length)];
-        }
+        if (char === " ") output += " ";
+        else if (i < revealed) output += char;
+        else output += CHARS[Math.floor(Math.random() * CHARS.length)];
       }
       element.textContent = output;
       if (progress < 1) {
@@ -42,35 +37,68 @@
     requestAnimationFrame(step);
   };
 
-  // Brand resolves on load.
-  const brand = document.querySelector(".brand");
-  if (brand) window.setTimeout(() => scramble(brand, 900), 150);
-
-  // Package names resolve when they scroll into view.
-  const targets = document.querySelectorAll(".scramble");
-  if ("IntersectionObserver" in window) {
+  const names = document.querySelectorAll(".scramble");
+  if (noFx) {
+    names.forEach((name) => {
+      name.textContent = name.dataset.text || name.textContent;
+    });
+  } else if ("IntersectionObserver" in window) {
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (!entry.isIntersecting) return;
-          scramble(entry.target, 650);
+          scramble(entry.target, entry.target.classList.contains("brand-name") ? 820 : 620);
           observer.unobserve(entry.target);
         });
       },
-      { threshold: 0.6 },
+      { threshold: 0.5 },
     );
-    targets.forEach((target) => observer.observe(target));
+    names.forEach((name) => observer.observe(name));
   } else {
-    targets.forEach((target) => scramble(target, 650));
+    names.forEach((name) => scramble(name));
   }
 
-  // Nav labels glitch on hover.
-  document.querySelectorAll("[data-scramble-hover]").forEach((element) => {
-    element.addEventListener("mouseenter", () => scramble(element, 420));
-    element.addEventListener("focus", () => scramble(element, 420));
+  // Mobile navigation
+  const menu = document.querySelector(".menu-toggle");
+  const mobileNav = document.getElementById("mobile-nav");
+  if (menu && mobileNav) {
+    const setOpen = (open) => {
+      menu.setAttribute("aria-expanded", String(open));
+      menu.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      mobileNav.hidden = !open;
+    };
+    menu.addEventListener("click", () => setOpen(menu.getAttribute("aria-expanded") !== "true"));
+    mobileNav.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => setOpen(false));
+    });
+  }
+
+  // Install tabs
+  const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+  const selectTab = (selected) => {
+    tabs.forEach((tab) => {
+      const isSelected = tab === selected;
+      tab.setAttribute("aria-selected", String(isSelected));
+      tab.tabIndex = isSelected ? 0 : -1;
+      const panel = document.getElementById(tab.getAttribute("aria-controls"));
+      if (panel) panel.hidden = !isSelected;
+    });
+  };
+  tabs.forEach((tab, index) => {
+    tab.addEventListener("click", () => selectTab(tab));
+    tab.addEventListener("keydown", (event) => {
+      if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+      event.preventDefault();
+      const next =
+        event.key === "ArrowRight"
+          ? (index + 1) % tabs.length
+          : (index - 1 + tabs.length) % tabs.length;
+      tabs[next].focus();
+      selectTab(tabs[next]);
+    });
   });
 
-  // Copy the install command.
+  // Copy buttons
   document.querySelectorAll(".copy").forEach((button) => {
     button.addEventListener("click", async () => {
       const text = button.dataset.copy || "";
@@ -87,10 +115,11 @@
           area.remove();
         }
       }
-      button.textContent = "[copied]";
+      const previous = button.textContent;
+      button.textContent = "copied";
       window.setTimeout(() => {
-        button.textContent = "[copy]";
-      }, 1400);
+        button.textContent = previous;
+      }, 1500);
     });
   });
 })();
