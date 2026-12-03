@@ -43,14 +43,14 @@
       <img class="logo-mark" src="assets/logo.svg" alt="" width="20" height="20">
       <span>rastor</span>
     </a>
-    <span class="version">v0.2.1</span>
+    <span class="version">v0.3.0</span>
   </header>
 
   <main id="main">
     <section class="hero">
       <div class="hero-glow" aria-hidden="true"></div>
       <div class="wrap hero-inner">
-        <p class="eyebrow">Open source · MIT · v0.2.1</p>
+        <p class="eyebrow">Open source · MIT · v0.3.0</p>
         <h1>Your supply chain's<br>risk layer.</h1>
         <p class="lede">
           Rastor correlates the vulnerable symbols your code actually uses,
@@ -139,7 +139,7 @@
               <div class="row"><span>priority</span><span class="accent">100</span></div>
             </div>
             <h3>Curated symbol coverage</h3>
-            <p>Go findings are confirmed with govulncheck when it is installed. JS/TS findings are correlated with the exported symbols your code uses, for the advisories in the curated dataset.</p>
+            <p>Go findings are confirmed with govulncheck when it is installed. JS/TS findings are correlated with the exported symbols your code uses, for the advisories in the curated dataset. Every finding reports its level: <code>symbol</code>, <code>module</code>, <code>import</code> or <code>unknown</code>.</p>
           </article>
 
           <article class="cell">
@@ -152,7 +152,7 @@
               <div class="row"><span>gate on</span><span>new only</span></div>
             </div>
             <h3>Diff-based gates</h3>
-            <p>Fingerprints survive refactors. Baseline mode only fails on findings introduced by the change.</p>
+            <p>Fingerprints survive refactors. Baseline mode only fails on findings introduced by the change. Reachable-only gates require symbol or module evidence; import-level gating is opt-in.</p>
           </article>
         </div>
       </div>
@@ -221,7 +221,7 @@
             <span class="score muted">66</span>
           </div>
         </div>
-        <p class="fine">Verified against OSV: the same advisory, scored by what your code does — not by the package name.</p>
+        <p class="fine">Verified against OSV: the same advisory, scored by what your code does — not by the package name. The report exposes the evidence level behind each score.</p>
       </div>
     </section>
 
@@ -269,14 +269,14 @@ rastor scan --path . <wbr><span class="nowrap">--format json</span> <wbr><span c
 
           <div class="tab-panel" id="tab-docker" role="tabpanel" aria-labelledby="tab-btn-docker" hidden>
             <pre><code>docker run --rm -v "$PWD:/src" \
-  ghcr.io/<wbr>rastor-sec/<wbr>engine:0.2.1 scan --path /src</code><button class="copy" data-copy="docker run --rm -v &quot;$PWD:/src&quot; ghcr.io/rastor-sec/engine:0.2.1 scan --path /src" aria-label="Copy Docker command">copy</button></pre>
+  ghcr.io/<wbr>rastor-sec/<wbr>engine:0.3.0 scan --path /src</code><button class="copy" data-copy="docker run --rm -v &quot;$PWD:/src&quot; ghcr.io/rastor-sec/engine:0.3.0 scan --path /src" aria-label="Copy Docker command">copy</button></pre>
           </div>
 
           <div class="tab-panel" id="tab-action" role="tabpanel" aria-labelledby="tab-btn-action" hidden>
-            <pre><code>- uses: rastor-sec/engine@v0.2.1
+            <pre><code>- uses: rastor-sec/engine@v0.3.0
   with:
     policy: .rastor.yml
-    upload-sarif: 'true'</code><button class="copy" data-copy="- uses: rastor-sec/engine@v0.2.1&#10;  with:&#10;    policy: .rastor.yml&#10;    upload-sarif: 'true'" aria-label="Copy Action snippet">copy</button></pre>
+    upload-sarif: 'true'</code><button class="copy" data-copy="- uses: rastor-sec/engine@v0.3.0&#10;  with:&#10;    policy: .rastor.yml&#10;    upload-sarif: 'true'" aria-label="Copy Action snippet">copy</button></pre>
           </div>
         </div>
 

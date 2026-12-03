@@ -19,8 +19,8 @@ and logo are decided.
 Typography: **Inter** light (300) for headings, Inter 400 for body,
 **JetBrains Mono** for labels, code and the OCR-style indices.
 
-Our signature lives at the bottom: a **trail navigation** â€” a thin route line
-with one stop per section that fills as you scroll â€” instead of a floating pill,
+Our signature lives at the bottom: a **trail navigation** Ã¢â‚¬â€ a thin route line
+with one stop per section that fills as you scroll Ã¢â‚¬â€ instead of a floating pill,
 and a footer that closes with an oversized `rastor` wordmark and a magenta dot.
 The top-right corner shows the version in mono, not an icon.
 
@@ -31,7 +31,7 @@ The top-right corner shows the version in mono, not an icon.
 | `index.html` | `<title>`, meta description, OG/Twitter tags, JSON-LD `name` |
 | `index.html` | header/footer/trail wordmark |
 | `index.html` | hero `h1` and `.lede` |
-| `index.html` | footer `Â© 2026 Rastor` |
+| `index.html` | footer `Ã‚Â© 2026 Rastor` |
 | `index.html` | canonical, OG and Twitter URLs |
 | `robots.txt`, `sitemap.xml` | domain |
 | `favicon.svg` | the mark |
@@ -58,7 +58,7 @@ When the final logo exists:
 ## Sections
 
 `index.html` sections: hero, problem, setup, reach, compare, security, install,
-faq, final, footer. The numbers in the kickers (`01`, `02`, â€¦) are manual; if you
+faq, final, footer. The numbers in the kickers (`01`, `02`, Ã¢â‚¬Â¦) are manual; if you
 add a section, renumber the following ones.
 
 ## Motion
@@ -75,7 +75,7 @@ does the same and keeps the page static.
 
 ## Engine identifiers
 
-The engine was renamed to Rastor in v0.2.1, in code and docs:
+The engine was renamed to Rastor in v0.2.0, in code and docs:
 
 | Identifier | Value |
 |---|---|
@@ -83,12 +83,12 @@ The engine was renamed to Rastor in v0.2.1, in code and docs:
 | Go module | `github.com/rastor-sec/engine` |
 | Binary | `rastor` |
 | Docker image | `ghcr.io/rastor-sec/engine` |
-| GitHub Action | `rastor-sec/engine@v0.2.1` |
+| GitHub Action | `rastor-sec/engine@v0.3.0` |
 | Policy file | `.rastor.yml` |
 | Install command | `go install .../cmd/rastor@latest` |
 | Environment variables | `RASTOR_*` |
 
-The engine is published at `rastor-sec/engine` v0.2.1: module, binaries, action
+The engine is published at `rastor-sec/engine` v0.3.0: module, binaries, action
 and release assets. The GHCR image was pushed but is private by default; make
 the package public in the organization settings for the Docker command in
 `index.html` to work anonymously.
@@ -104,4 +104,5 @@ Keep the page truthful to the engine:
 - `.rastor.yml` policies, baseline mode, exit code 1;
 - secrets never stored, only package coordinates leave the machine;
 - MIT, single binary, no telemetry.
+
 
