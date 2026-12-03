@@ -1,8 +1,7 @@
 # Brand placeholders
 
 The page uses **Rastor** and `rastor.dev` as placeholders while the final domain
-and logo are decided. The engine identifiers still use `rastro` until the
-repository and release are renamed (see the pending section below).
+and logo are decided.
 
 ## Visual language
 
@@ -74,25 +73,25 @@ When a section enters the viewport:
 `?nofx=1` disables all of it (including the reveal); `prefers-reduced-motion`
 does the same and keeps the page static.
 
-## Engine identifiers (pending)
+## Engine identifiers
 
-The landing is branded Rastor, but the open-source engine still ships as
-`rastro`. A full rename touches all of these together:
+The engine was renamed to Rastor in v0.2.0, in code and docs:
 
-| Identifier | Current | Target |
-|---|---|---|
-| Repository | `github.com/rastro-sec/engine` | `github.com/rastor-sec/engine` |
-| Go module | `github.com/rastro-sec/engine` | `github.com/rastor-sec/engine` |
-| Binary | `rastro` | `rastor` |
-| Docker image | `ghcr.io/rastro-sec/engine` | `ghcr.io/rastor-sec/engine` |
-| GitHub Action | `rastro-sec/engine@v0.1.0` | `rastor-sec/engine@v0.2.0` |
-| Policy file | `.rastro.yml` | `.rastor.yml` |
-| Install command | `go install .../cmd/rastro@latest` | `go install .../cmd/rastor@latest` |
+| Identifier | Value |
+|---|---|
+| Repository | `github.com/rastor-sec/engine` |
+| Go module | `github.com/rastor-sec/engine` |
+| Binary | `rastor` |
+| Docker image | `ghcr.io/rastor-sec/engine` |
+| GitHub Action | `rastor-sec/engine@v0.2.0` |
+| Policy file | `.rastor.yml` |
+| Install command | `go install .../cmd/rastor@latest` |
+| Environment variables | `RASTOR_*` |
 
-The repository rename must happen on GitHub (org/repo settings) and then a new
-release must be cut so the image and action exist under the new names. Until
-then, the links and commands in `index.html` keep pointing to the working
-`rastro` release on purpose.
+The rename is committed on `main` in the engine repository and tagged `v0.2.0`
+locally. Publishing requires renaming the GitHub organization/repository and
+pushing the tag; until then, links and install commands in `index.html` point to
+`rastor-sec` and will not resolve.
 
 ## Honesty checklist
 
@@ -102,6 +101,6 @@ Keep the page truthful to the engine:
   dataset);
 - OSV matching, real CVSS v3.1, EPSS and CISA KEV;
 - SARIF 2.1.0 and CycloneDX 1.5 with a dependency graph;
-- `.rastro.yml` policies, baseline mode, exit code 1;
+- `.rastor.yml` policies, baseline mode, exit code 1;
 - secrets never stored, only package coordinates leave the machine;
 - MIT, single binary, no telemetry.

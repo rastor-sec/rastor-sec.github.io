@@ -48,14 +48,14 @@
       </svg>
       <span>rastor</span>
     </a>
-    <span class="version">v0.1.0</span>
+    <span class="version">v0.2.0</span>
   </header>
 
   <main id="main">
     <section class="hero">
       <div class="hero-glow" aria-hidden="true"></div>
       <div class="wrap hero-inner">
-        <p class="eyebrow">Open source · MIT · v0.1.0</p>
+        <p class="eyebrow">Open source · MIT · v0.2.0</p>
         <h1>Your supply chain's<br>risk layer.</h1>
         <p class="lede">
           Rastor maps your code to the vulnerable symbols it actually calls,
@@ -64,7 +64,7 @@
         </p>
         <div class="actions">
           <a class="btn" href="#install">Get started</a>
-          <a class="link-arrow" href="https://github.com/rastro-sec/engine#readme">Read the docs <span aria-hidden="true">→</span></a>
+          <a class="link-arrow" href="https://github.com/rastor-sec/engine#readme">Read the docs <span aria-hidden="true">→</span></a>
         </div>
       </div>
     </section>
@@ -138,7 +138,7 @@
           <article class="cell">
             <div class="cell-head"><span>Connect reachability</span><span>02</span></div>
             <div class="mock">
-              <div class="code-line"><span class="muted">$</span> rastro scan --path .</div>
+              <div class="code-line"><span class="muted">$</span> rastor scan --path .</div>
               <div class="row"><span>govulncheck</span><span class="ok">call path</span></div>
               <div class="row"><span>js symbols</span><span class="ok">used exports</span></div>
               <div class="row"><span>priority</span><span class="accent">100</span></div>
@@ -268,27 +268,27 @@
           </div>
 
           <div class="tab-panel" id="tab-cli" role="tabpanel" aria-labelledby="tab-btn-cli">
-            <pre><code>go install github.com/<wbr>rastro-sec/<wbr>engine/<wbr>cmd/<wbr>rastro@latest
-rastro scan --path . <wbr><span class="nowrap">--format json</span> <wbr><span class="nowrap">--out report.json</span></code><button class="copy" data-copy="go install github.com/rastro-sec/engine/cmd/rastro@latest&#10;rastro scan --path . --format json --out report.json" aria-label="Copy CLI commands">copy</button></pre>
+            <pre><code>go install github.com/<wbr>rastor-sec/<wbr>engine/<wbr>cmd/<wbr>rastor@latest
+rastor scan --path . <wbr><span class="nowrap">--format json</span> <wbr><span class="nowrap">--out report.json</span></code><button class="copy" data-copy="go install github.com/rastor-sec/engine/cmd/rastor@latest&#10;rastor scan --path . --format json --out report.json" aria-label="Copy CLI commands">copy</button></pre>
           </div>
 
           <div class="tab-panel" id="tab-docker" role="tabpanel" aria-labelledby="tab-btn-docker" hidden>
             <pre><code>docker run --rm -v "$PWD:/src" \
-  ghcr.io/<wbr>rastro-sec/<wbr>engine:v0.1.0 scan --path /src</code><button class="copy" data-copy="docker run --rm -v &quot;$PWD:/src&quot; ghcr.io/rastro-sec/engine:v0.1.0 scan --path /src" aria-label="Copy Docker command">copy</button></pre>
+  ghcr.io/<wbr>rastor-sec/<wbr>engine:v0.2.0 scan --path /src</code><button class="copy" data-copy="docker run --rm -v &quot;$PWD:/src&quot; ghcr.io/rastor-sec/engine:v0.2.0 scan --path /src" aria-label="Copy Docker command">copy</button></pre>
           </div>
 
           <div class="tab-panel" id="tab-action" role="tabpanel" aria-labelledby="tab-btn-action" hidden>
-            <pre><code>- uses: rastro-sec/engine@v0.1.0
+            <pre><code>- uses: rastor-sec/engine@v0.2.0
   with:
-    policy: .rastro.yml
-    upload-sarif: 'true'</code><button class="copy" data-copy="- uses: rastro-sec/engine@v0.1.0&#10;  with:&#10;    policy: .rastro.yml&#10;    upload-sarif: 'true'" aria-label="Copy Action snippet">copy</button></pre>
+    policy: .rastor.yml
+    upload-sarif: 'true'</code><button class="copy" data-copy="- uses: rastor-sec/engine@v0.2.0&#10;  with:&#10;    policy: .rastor.yml&#10;    upload-sarif: 'true'" aria-label="Copy Action snippet">copy</button></pre>
           </div>
         </div>
 
         <p class="fine install-links">
-          <a href="https://github.com/rastro-sec/engine#readme">README</a> ·
-          <a href="https://github.com/rastro-sec/engine/blob/main/docs/CI.md">CI integration</a> ·
-          <a href="https://github.com/rastro-sec/engine/blob/main/CHANGELOG.md">Changelog</a>
+          <a href="https://github.com/rastor-sec/engine#readme">README</a> ·
+          <a href="https://github.com/rastor-sec/engine/blob/main/docs/CI.md">CI integration</a> ·
+          <a href="https://github.com/rastor-sec/engine/blob/main/CHANGELOG.md">Changelog</a>
         </p>
       </div>
     </section>
@@ -327,7 +327,7 @@ rastro scan --path . <wbr><span class="nowrap">--format json</span> <wbr><span c
       <div class="wrap">
         <h2>Find the path.<br>Close it.</h2>
         <div class="actions">
-          <a class="btn" href="https://github.com/rastro-sec/engine">Star on GitHub</a>
+          <a class="btn" href="https://github.com/rastor-sec/engine">Star on GitHub</a>
           <a class="link-arrow" href="#install">Install guide <span aria-hidden="true">→</span></a>
         </div>
         <p class="fine">MIT licensed. No account. No upload. No telemetry.</p>
@@ -346,10 +346,10 @@ rastro scan --path . <wbr><span class="nowrap">--format json</span> <wbr><span c
           <span>rastor</span>
         </span>
         <nav aria-label="Footer">
-          <a href="https://github.com/rastro-sec/engine">GitHub</a>
-          <a href="https://github.com/rastro-sec/engine/blob/main/docs/ROADMAP.md">Roadmap</a>
-          <a href="https://github.com/rastro-sec/engine/blob/main/SECURITY.md">Security</a>
-          <a href="https://github.com/rastro-sec/engine/blob/main/LICENSE">MIT</a>
+          <a href="https://github.com/rastor-sec/engine">GitHub</a>
+          <a href="https://github.com/rastor-sec/engine/blob/main/docs/ROADMAP.md">Roadmap</a>
+          <a href="https://github.com/rastor-sec/engine/blob/main/SECURITY.md">Security</a>
+          <a href="https://github.com/rastor-sec/engine/blob/main/LICENSE">MIT</a>
         </nav>
       </div>
 

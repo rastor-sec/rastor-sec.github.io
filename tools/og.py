@@ -48,7 +48,7 @@ d.ellipse([69, 23, 79, 33], fill=TEXT)
 
 # Header
 d.text((90, 42), "rastor", font=font("segoeuib.ttf", 30), fill=TEXT)
-d.text((90, 86), "OPEN SOURCE  ·  MIT  ·  V0.1.0", font=font("consola.ttf", 14), fill=DIM)
+d.text((90, 86), "OPEN SOURCE  ·  MIT  ·  V0.2.0", font=font("consola.ttf", 14), fill=DIM)
 
 # Headline in a light weight
 d.text((64, 190), "Your supply chain's", font=font("segoeuil.ttf", 64), fill=TEXT)
@@ -60,7 +60,7 @@ d.text((66, 380), "Symbol-level reachability · EPSS/KEV · CI gates",
 
 # Bottom
 d.line([64, 520, 620, 520], fill=LINE, width=1)
-d.text((64, 546), "github.com/rastro-sec/engine", font=font("consola.ttf", 14), fill=DIM)
+d.text((64, 546), "github.com/rastor-sec/engine", font=font("consola.ttf", 14), fill=DIM)
 d.text((W - 64 - 24, 546), "MIT", font=font("consola.ttf", 14), fill=DIM)
 
 img.save("assets/social-preview.png", optimize=True)
