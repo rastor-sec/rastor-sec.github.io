@@ -2,7 +2,7 @@
 
 Black editorial landing page, designed after the visual language of `rastro.one`:
 pure black, light oversized type, one magenta glow, hairline product cards and a
-floating dock.
+trail-style progress navigation.
 
 ## What is here
 
@@ -15,7 +15,8 @@ floating dock.
 7. Install — CLI, Docker and GitHub Action tabs.
 8. FAQ with native `<details>`.
 9. Final CTA and a minimal footer.
-10. Floating dock with quick navigation and the primary CTA.
+10. Trail navigation: a progress line with one stop per section, plus a footer
+    closed by an oversized wordmark and a magenta dot.
 
 No dependencies, no build step, no tracking. Fonts are loaded from Google Fonts
 (Inter + JetBrains Mono) with system fallbacks.

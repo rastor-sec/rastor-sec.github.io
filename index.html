@@ -48,7 +48,7 @@
       </svg>
       <span>rastro</span>
     </a>
-    <span class="spark" aria-hidden="true">✳</span>
+    <span class="version">v0.1.0</span>
   </header>
 
   <main id="main">
@@ -336,36 +336,63 @@ rastro scan --path . --format json --out report.json</code><button class="copy" 
   </main>
 
   <footer class="footer">
-    <div class="wrap footer-inner">
-      <span class="logo small">
-        <svg class="logo-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path d="M5 20c0-6 3.5-8 7-8s5-2.5 5-7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-          <circle cx="17" cy="4.5" r="2" fill="currentColor"/>
+    <div class="wrap">
+      <div class="footer-top">
+        <span class="logo small">
+          <svg class="logo-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M5 20c0-6 3.5-8 7-8s5-2.5 5-7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="17" cy="4.5" r="2" fill="currentColor"/>
+          </svg>
+          <span>rastro</span>
+        </span>
+        <nav aria-label="Footer">
+          <a href="https://github.com/rastro-sec/engine">GitHub</a>
+          <a href="https://github.com/rastro-sec/engine/blob/main/docs/ROADMAP.md">Roadmap</a>
+          <a href="https://github.com/rastro-sec/engine/blob/main/SECURITY.md">Security</a>
+          <a href="https://github.com/rastro-sec/engine/blob/main/LICENSE">MIT</a>
+        </nav>
+      </div>
+
+      <div class="footer-trail" aria-hidden="true">
+        <svg viewBox="0 0 1200 64" preserveAspectRatio="none">
+          <path d="M0 48C170 48 210 14 380 14s210 34 380 34 210-34 380-34" fill="none" stroke="#1b1b1b" stroke-width="1"/>
+          <circle cx="380" cy="14" r="2.5" fill="#f4f4f4"/>
+          <circle cx="760" cy="48" r="2.5" fill="#3a3a3a"/>
         </svg>
-        <span>rastro</span>
-      </span>
-      <nav aria-label="Footer">
-        <a href="https://github.com/rastro-sec/engine">GitHub</a>
-        <a href="https://github.com/rastro-sec/engine/blob/main/docs/ROADMAP.md">Roadmap</a>
-        <a href="https://github.com/rastro-sec/engine/blob/main/SECURITY.md">Security</a>
-        <a href="https://github.com/rastro-sec/engine/blob/main/LICENSE">MIT</a>
-      </nav>
-      <span class="fine">© 2026 rastro · built in uruguay</span>
+      </div>
+
+      <div class="footer-word">rastro<span class="footer-dot" aria-hidden="true"></span></div>
+
+      <div class="footer-meta">
+        <span>© 2026 rastro</span>
+        <span>supply-chain security, from Montevideo</span>
+        <span>MIT</span>
+      </div>
     </div>
   </footer>
 
-  <nav class="dock" aria-label="Quick navigation">
-    <a class="dock-brand" href="#main" aria-label="Top">
+  <nav class="trail" aria-label="Section trail">
+    <a class="trail-mark" href="#main" aria-label="Back to top">
       <svg class="logo-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
         <path d="M5 20c0-6 3.5-8 7-8s5-2.5 5-7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
         <circle cx="17" cy="4.5" r="2" fill="currentColor"/>
       </svg>
     </a>
-    <a href="#setup">How it works</a>
-    <a href="#reach">Why it matters</a>
-    <a href="#security">Security</a>
-    <span class="dock-dots" aria-hidden="true">## ## · · ·</span>
-    <a class="btn dock-cta" href="#install">Get started</a>
+
+    <span class="trail-current" id="trail-current">00 — intro</span>
+
+    <div class="trail-route">
+      <div class="trail-rail"><span class="trail-fill" id="trail-fill"></span></div>
+      <div class="trail-stops">
+        <a class="stop" href="#problem" data-target="problem" data-label="the problem" aria-label="The problem"></a>
+        <a class="stop" href="#setup" data-target="setup" data-label="how it works" aria-label="How it works"></a>
+        <a class="stop" href="#reach" data-target="reach" data-label="why it matters" aria-label="Why it matters"></a>
+        <a class="stop" href="#security" data-target="security" data-label="security" aria-label="Security"></a>
+        <a class="stop" href="#install" data-target="install" data-label="install" aria-label="Install"></a>
+      </div>
+    </div>
+
+    <a class="trail-cta" href="#install">install <span aria-hidden="true">→</span></a>
   </nav>
 
   <script src="script.js" defer></script>

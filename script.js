@@ -72,4 +72,50 @@
       observer.observe(target);
     });
   }
+  // Trail: progress line, active stop and current section label.
+  const trailFill = document.getElementById("trail-fill");
+  const trailCurrent = document.getElementById("trail-current");
+  const trailStops = Array.from(document.querySelectorAll(".stop"));
+  const trailSections = Array.from(document.querySelectorAll("main section[id]"));
+  const trailLabels = {
+    problem: "01 — the problem",
+    setup: "02 — how it works",
+    reach: "03 — why it matters",
+    compare: "03 — why it matters",
+    security: "04 — security",
+    install: "05 — install",
+    faq: "06 — faq",
+  };
+  const trailTargets = { compare: "reach", faq: "install" };
+
+  const updateTrail = () => {
+    if (!trailFill || !trailCurrent || !trailStops.length) return;
+    const doc = document.documentElement;
+    const max = doc.scrollHeight - window.innerHeight;
+    const progress = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+    trailFill.style.width = `${(progress * 100).toFixed(2)}%`;
+
+    const marker = window.scrollY + window.innerHeight * 0.35;
+    let active = null;
+    for (const section of trailSections) {
+      const top = section.getBoundingClientRect().top + window.scrollY;
+      if (top <= marker) active = section;
+    }
+
+    if (!active) {
+      trailCurrent.textContent = "00 — intro";
+      trailStops.forEach((stop) => stop.classList.remove("active"));
+      return;
+    }
+
+    trailCurrent.textContent = trailLabels[active.id] || "the trail";
+    const target = trailTargets[active.id] || active.id;
+    trailStops.forEach((stop) => {
+      stop.classList.toggle("active", stop.dataset.target === target);
+    });
+  };
+
+  window.addEventListener("scroll", updateTrail, { passive: true });
+  window.addEventListener("resize", updateTrail);
+  updateTrail();
 })();

@@ -19,12 +19,17 @@ name and logo are decided.
 Typography: **Inter** light (300) for headings, Inter 400 for body,
 **JetBrains Mono** for labels, code and the OCR-style indices.
 
+Our signature lives at the bottom: a **trail navigation** — a thin route line
+with one stop per section that fills as you scroll — instead of a floating pill,
+and a footer that closes with an oversized `rastro` wordmark and a magenta dot.
+The top-right corner shows the version in mono, not an icon.
+
 ## Name and domain
 
 | Where | What to change |
 |---|---|
 | `index.html` | `<title>`, meta description, OG/Twitter tags, JSON-LD `name` |
-| `index.html` | header/footer/dock wordmark |
+| `index.html` | header/footer/trail wordmark |
 | `index.html` | hero `h1` and `.lede` |
 | `index.html` | footer `© 2026 rastro` |
 | `index.html` | canonical, OG and Twitter URLs |
@@ -41,7 +46,7 @@ rg -l "rastro-sec.dev" .
 ## Logo
 
 The current mark is a **trail**: a curved path with a dot at the end, drawn as an
-inline SVG in three places (`header`, `footer`, `dock`) and in `favicon.svg`.
+inline SVG in three places (`header`, `footer`, `trail`) and in `favicon.svg`.
 
 When the final logo exists:
 
@@ -58,7 +63,7 @@ add a section, renumber the following ones.
 
 ## Motion
 
-The only animations are the scroll reveal and the fixed dock. `?nofx=1`
+The only animations are the scroll reveal and the trail progress line. `?nofx=1`
 disables the reveal; `prefers-reduced-motion` does the same and keeps the page
 static.
 
