@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Rastor — your supply chain's risk layer</title>
-  <meta name="description" content="Rastor maps your code to the vulnerable symbols it actually calls, blocks the noise, and gates the merge. Open source, MIT.">
+  <meta name="description" content="Rastor correlates the vulnerable symbols your code actually uses, blocks the noise, and gates the merge. Open source, MIT.">
   <meta name="theme-color" content="#000000">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,14 +14,12 @@
 
   <meta property="og:type" content="website">
   <meta property="og:title" content="Rastor — your supply chain's risk layer">
-  <meta property="og:description" content="Maps your code to the vulnerable symbols it actually calls, blocks the noise, and gates the merge.">
-  <meta property="og:image" content="https://rastor.dev/assets/social-preview.png">
-  <meta property="og:url" content="https://rastor.dev/">
+  <meta property="og:description" content="Correlates the vulnerable symbols your code actually uses, blocks the noise, and gates the merge.">
+  <meta property="og:image" content="assets/social-preview.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Rastor — your supply chain's risk layer">
-  <meta name="twitter:description" content="Maps your code to the vulnerable symbols it actually calls, blocks the noise, and gates the merge.">
-  <meta name="twitter:image" content="https://rastor.dev/assets/social-preview.png">
-  <link rel="canonical" href="https://rastor.dev/">
+  <meta name="twitter:description" content="Correlates the vulnerable symbols your code actually uses, blocks the noise, and gates the merge.">
+  <meta name="twitter:image" content="assets/social-preview.png">
 
   <script type="application/ld+json">
   {
@@ -30,7 +28,7 @@
     "name": "Rastor",
     "applicationCategory": "SecurityApplication",
     "operatingSystem": "Linux, macOS, Windows",
-    "description": "Open-source supply-chain security engine with symbol-level reachability, EPSS/KEV prioritization and CI policy gates.",
+    "description": "Open-source supply-chain security engine with curated symbol-level reachability for Go and JS/TS, EPSS/KEV prioritization and CI policy gates.",
     "url": "https://rastor.dev/",
     "license": "https://opensource.org/licenses/MIT",
     "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}
@@ -45,19 +43,19 @@
       <img class="logo-mark" src="assets/logo.svg" alt="" width="20" height="20">
       <span>rastor</span>
     </a>
-    <span class="version">v0.2.0</span>
+    <span class="version">v0.2.1</span>
   </header>
 
   <main id="main">
     <section class="hero">
       <div class="hero-glow" aria-hidden="true"></div>
       <div class="wrap hero-inner">
-        <p class="eyebrow">Open source · MIT · v0.2.0</p>
+        <p class="eyebrow">Open source · MIT · v0.2.1</p>
         <h1>Your supply chain's<br>risk layer.</h1>
         <p class="lede">
-          Rastor maps your code to the vulnerable symbols it actually calls,
-          blocks the noise, and gates the merge. Each scan starts from what the
-          last one found.
+          Rastor correlates the vulnerable symbols your code actually uses,
+          blocks the noise, and gates the merge. With a baseline, each scan
+          starts from what the last one found.
         </p>
         <div class="actions">
           <a class="btn" href="#install">Get started</a>
@@ -73,7 +71,7 @@
 
         <div class="grid-box three">
           <article class="cell">
-            <div class="cell-head"><span>Noise</span><span>01</span></div>
+            <div class="cell-head"><span>Noise · sample</span><span>01</span></div>
             <div class="mock">
               <div class="stat-line"><b>412</b><span>findings</span></div>
               <div class="bars">
@@ -129,7 +127,7 @@
               <div class="row"><span class="ok">scan ready</span><span class="ok">195 deps</span></div>
             </div>
             <h3>One command</h3>
-            <p>Point Rastor at the repository. It inventories npm, pnpm, yarn, Go and PyPI, and queries OSV for every package.</p>
+            <p>Point Rastor at the repository. It inventories npm, pnpm, yarn v1, Go and pinned PyPI requirements, and queries OSV for every package.</p>
           </article>
 
           <article class="cell">
@@ -140,8 +138,8 @@
               <div class="row"><span>js symbols</span><span class="ok">used exports</span></div>
               <div class="row"><span>priority</span><span class="accent">100</span></div>
             </div>
-            <h3>Symbol-level, not guesses</h3>
-            <p>Go findings are confirmed with govulncheck. JS/TS findings are matched against the exported symbols your code uses.</p>
+            <h3>Curated symbol coverage</h3>
+            <p>Go findings are confirmed with govulncheck when it is installed. JS/TS findings are correlated with the exported symbols your code uses, for the advisories in the curated dataset.</p>
           </article>
 
           <article class="cell">
@@ -176,10 +174,10 @@
               <div class="row"><span class="mono">lodash · template</span><span class="ok">reachable · 100</span></div>
               <div class="row"><span class="mono">lodash · toNumber</span><span class="bad">not called · 45</span></div>
               <div class="row"><span class="mono">axios · module</span><span class="ok">reachable · 100</span></div>
-              <div class="row"><span class="mono">express · redirect</span><span class="bad">not called · 69</span></div>
+              <div class="row"><span class="mono">express · module-wide</span><span class="ok">reachable · 69</span></div>
             </div>
-            <h3>The vulnerable path, or nothing</h3>
-            <p>A prompt, a report or a dashboard cannot tell whether the affected function runs. Rastor proves the call path before it raises the priority.</p>
+            <h3>Evidence, not guesses</h3>
+            <p>A prompt, a report or a dashboard cannot tell whether the affected function runs. Rastor checks the call path for Go with govulncheck and correlates symbols for curated JS/TS advisories; when it cannot, the finding stays at import level.</p>
           </article>
 
           <article class="cell">
@@ -241,12 +239,12 @@
           <article class="cell">
             <div class="cell-head"><span>Secrets</span><span>02</span></div>
             <h3>Redacted by design</h3>
-            <p>Gitleaks findings keep the rule, file and line. The matched value is never decoded, logged or stored, not even in the cache.</p>
+            <p>When Gitleaks is installed, findings keep the rule, file and line. The matched value is redacted in the report and never decoded, logged or stored.</p>
           </article>
           <article class="cell">
             <div class="cell-head"><span>Determinism</span><span>03</span></div>
-            <h3>Same input, same report</h3>
-            <p>Fingerprints are derived from identity, so refactors do not create noise and repeated scans converge on the same result.</p>
+            <h3>Same findings, same fingerprints</h3>
+            <p>Fingerprints are derived from identity, so refactors do not create noise and repeated scans converge on the same findings. Report timestamps vary by design.</p>
           </article>
         </div>
       </div>
@@ -271,14 +269,14 @@ rastor scan --path . <wbr><span class="nowrap">--format json</span> <wbr><span c
 
           <div class="tab-panel" id="tab-docker" role="tabpanel" aria-labelledby="tab-btn-docker" hidden>
             <pre><code>docker run --rm -v "$PWD:/src" \
-  ghcr.io/<wbr>rastor-sec/<wbr>engine:v0.2.0 scan --path /src</code><button class="copy" data-copy="docker run --rm -v &quot;$PWD:/src&quot; ghcr.io/rastor-sec/engine:v0.2.0 scan --path /src" aria-label="Copy Docker command">copy</button></pre>
+  ghcr.io/<wbr>rastor-sec/<wbr>engine:0.2.1 scan --path /src</code><button class="copy" data-copy="docker run --rm -v &quot;$PWD:/src&quot; ghcr.io/rastor-sec/engine:0.2.1 scan --path /src" aria-label="Copy Docker command">copy</button></pre>
           </div>
 
           <div class="tab-panel" id="tab-action" role="tabpanel" aria-labelledby="tab-btn-action" hidden>
-            <pre><code>- uses: rastor-sec/engine@v0.2.0
+            <pre><code>- uses: rastor-sec/engine@v0.2.1
   with:
     policy: .rastor.yml
-    upload-sarif: 'true'</code><button class="copy" data-copy="- uses: rastor-sec/engine@v0.2.0&#10;  with:&#10;    policy: .rastor.yml&#10;    upload-sarif: 'true'" aria-label="Copy Action snippet">copy</button></pre>
+    upload-sarif: 'true'</code><button class="copy" data-copy="- uses: rastor-sec/engine@v0.2.1&#10;  with:&#10;    policy: .rastor.yml&#10;    upload-sarif: 'true'" aria-label="Copy Action snippet">copy</button></pre>
           </div>
         </div>
 
@@ -306,11 +304,11 @@ rastor scan --path . <wbr><span class="nowrap">--format json</span> <wbr><span c
           </details>
           <details>
             <summary>Which ecosystems are supported?</summary>
-            <p>npm (package-lock v1–v3), pnpm, yarn v1, Go (go.mod/go.sum) and PyPI requirements. Reachability is symbol-level for Go through govulncheck and for JS/TS through a curated advisory-to-symbol dataset.</p>
+            <p>npm (package-lock v1–v3), pnpm, yarn v1, Go (go.mod/go.sum) and PyPI requirements pinned with <code>==</code>. Reachability is symbol-level for Go through govulncheck and for curated JS/TS advisories; other lockfiles are not yet supported.</p>
           </details>
           <details>
             <summary>How is this different from a normal SCA scanner?</summary>
-            <p>It answers “can this vulnerable code actually run here?” before it answers “how severe is it?”. That ordering removes most of the noise and makes the CI gate usable.</p>
+            <p>It asks whether the vulnerable code is reachable before it asks how severe it is. For Go that can be symbol-level; for JS/TS it is symbol-level for curated advisories and import-level otherwise.</p>
           </details>
           <details>
             <summary>What is the license?</summary>
@@ -327,7 +325,7 @@ rastor scan --path . <wbr><span class="nowrap">--format json</span> <wbr><span c
           <a class="btn" href="https://github.com/rastor-sec/engine">Star on GitHub</a>
           <a class="link-arrow" href="#install">Install guide <span aria-hidden="true">→</span></a>
         </div>
-        <p class="fine">MIT licensed. No account. No upload. No telemetry.</p>
+        <p class="fine">MIT licensed. No account. No upload. No telemetry in the CLI.</p>
       </div>
     </section>
   </main>
