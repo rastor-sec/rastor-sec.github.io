@@ -43,14 +43,14 @@
       <img class="logo-mark" src="assets/logo.svg" alt="" width="20" height="20">
       <span>rastor</span>
     </a>
-    <span class="version" data-engine-version>v0.8.0</span>
+    <span class="version" data-engine-version>v0.9.0</span>
   </header>
 
   <main id="main">
     <section class="hero">
       <div class="hero-glow" aria-hidden="true"></div>
       <div class="wrap hero-inner">
-        <p class="eyebrow" data-no-decrypt data-version-label>Open source · MIT · v0.8.0</p>
+        <p class="eyebrow" data-no-decrypt data-version-label>Open source · MIT · v0.9.0</p>
         <h1>Your supply chain's<br>risk layer.</h1>
         <p class="lede">
           Rastor correlates the vulnerable symbols your code actually calls,
@@ -269,14 +269,14 @@ rastor scan --path . <wbr><span class="nowrap">--format json</span> <wbr><span c
 
           <div class="tab-panel" id="tab-docker" role="tabpanel" aria-labelledby="tab-btn-docker" hidden>
             <pre><code>docker run --rm -v "$PWD:/src" \
-  ghcr.io/<wbr>rastor-sec/<wbr>engine:<span data-engine-semver>0.8.0</span> scan --path /src</code><button class="copy" data-copy="docker run --rm -v &quot;$PWD:/src&quot; ghcr.io/rastor-sec/engine:0.8.0 scan --path /src" data-copy-template="docker run --rm -v &quot;$PWD:/src&quot; ghcr.io/rastor-sec/engine:{semver} scan --path /src" aria-label="Copy Docker command">copy</button></pre>
+  ghcr.io/<wbr>rastor-sec/<wbr>engine:<span data-engine-semver>0.9.0</span> scan --path /src</code><button class="copy" data-copy="docker run --rm -v &quot;$PWD:/src&quot; ghcr.io/rastor-sec/engine:0.9.0 scan --path /src" data-copy-template="docker run --rm -v &quot;$PWD:/src&quot; ghcr.io/rastor-sec/engine:{semver} scan --path /src" aria-label="Copy Docker command">copy</button></pre>
           </div>
 
           <div class="tab-panel" id="tab-action" role="tabpanel" aria-labelledby="tab-btn-action" hidden>
-            <pre><code>- uses: rastor-sec/engine@<span data-engine-version>v0.8.0</span>
+            <pre><code>- uses: rastor-sec/engine@<span data-engine-version>v0.9.0</span>
   with:
     policy: .rastor.yml
-    upload-sarif: 'true'</code><button class="copy" data-copy="- uses: rastor-sec/engine@v0.8.0&#10;  with:&#10;    policy: .rastor.yml&#10;    upload-sarif: 'true'" data-copy-template="- uses: rastor-sec/engine@{version}&#10;  with:&#10;    policy: .rastor.yml&#10;    upload-sarif: 'true'" aria-label="Copy Action snippet">copy</button></pre>
+    upload-sarif: 'true'</code><button class="copy" data-copy="- uses: rastor-sec/engine@v0.9.0&#10;  with:&#10;    policy: .rastor.yml&#10;    upload-sarif: 'true'" data-copy-template="- uses: rastor-sec/engine@{version}&#10;  with:&#10;    policy: .rastor.yml&#10;    upload-sarif: 'true'" aria-label="Copy Action snippet">copy</button></pre>
           </div>
         </div>
 
@@ -307,7 +307,7 @@ rastor scan --path . <wbr><span class="nowrap">--format json</span> <wbr><span c
           </details>
           <details>
             <summary>Which ecosystems are supported?</summary>
-            <p>npm (package-lock v1–v3), pnpm, yarn v1, Go (go.mod/go.sum) and PyPI requirements pinned with <code>==</code>. Reachability is symbol-level for Go through govulncheck and for curated JS/TS advisories; other lockfiles are not yet supported.</p>
+            <p>npm (package-lock v1–v3), pnpm, yarn v1–v4, Go (go.mod/go.sum, go.work) and Python: requirements pinned with <code>==</code>, poetry.lock, uv.lock and Pipfile.lock. Monorepos and workspaces are inventoried per package. Reachability is symbol-level for Go through govulncheck and for curated JS/TS advisories; other lockfiles are not yet supported.</p>
           </details>
           <details>
             <summary>How is this different from a normal SCA scanner?</summary>
